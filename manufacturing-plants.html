@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manufacturing Plants | Victora Industries Pvt. Ltd.</title>
+  <meta name="description" content="State-of-the-art facilities for world-class production and superior quality. Explore Victora Industries manufacturing units." />
+  <link rel="icon" type="image/png" href="images/vimg.png" />
+  <link rel="apple-touch-icon" href="images/vimg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+      colors: { navy: { DEFAULT: '#0d1d3a', 700: '#13284d', 900: '#081428' }, ink: '#14213d', heading: '#13285a', brand: { DEFAULT: '#e31b23', dark: '#c3141b' } },
+      maxWidth: { site: '1680px' } } } };
+  </script>
+  <style>
+html { scroll-behavior: smooth; }
+body.no-scroll { overflow: hidden; }
+
+/* ===== Header (from site) ===== */
+.site-header { transition: box-shadow .3s ease; }
+.site-header.is-scrolled { box-shadow: 0 6px 30px rgba(13,29,58,.10); }
+.nav-link { position: relative; display: inline-block; padding: 26px 0; font-size: 15px; font-weight: 600; color: #14213d; transition: color .25s ease; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 16px; height: 3px; border-radius: 2px; background: #e31b23; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.7,0,.2,1); }
+.nav-link:hover { color: #e31b23; }
+.nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav-link.is-active:hover { color: #14213d; }
+@media (min-width:1024px) and (max-width:1199px) { .nav-link { font-size: 13.5px; } }
+.has-dd { position: relative; }
+.dd-caret { display: inline-block; width: 10px; height: 10px; margin-left: 6px; vertical-align: 1px; transition: transform .3s ease; }
+.has-dd:hover .dd-caret, .has-dd:focus-within .dd-caret { transform: rotate(180deg); }
+.has-dd:hover > .nav-link, .has-dd:focus-within > .nav-link { color: #e31b23; }
+.has-dd:hover > .nav-link::after, .has-dd:focus-within > .nav-link::after { transform: scaleX(1); transform-origin: left; }
+.dd-panel { position: absolute; left: -18px; top: 100%; min-width: 270px; z-index: 60; background: #fff; border-radius: 0 0 10px 10px; overflow: hidden; border-top: 3px solid #e31b23; box-shadow: 0 24px 48px -16px rgba(13,29,58,.28), 0 0 0 1px rgba(13,29,58,.05); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .3s ease, visibility .25s; }
+.has-dd:hover .dd-panel, .has-dd:focus-within .dd-panel { opacity: 1; visibility: visible; transform: none; }
+.dd-panel a { position: relative; display: block; padding: 15px 22px; font-size: 14px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #14213d; border-bottom: 1px solid #e6e9ef; transition: color .25s ease, background .25s ease, padding .25s ease; }
+.dd-panel a:last-child { border-bottom: 0; }
+.dd-panel a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #e31b23; transform: scaleY(0); transition: transform .25s ease; }
+.dd-panel a:hover, .dd-panel a.is-current { color: #e31b23; background: #f7f8fb; padding-left: 28px; }
+.dd-panel a:hover::before, .dd-panel a.is-current::before { transform: scaleY(1); }
+.m-row { display: flex; align-items: center; border-bottom: 1px solid #eef1f5; }
+.m-row .m-link { flex: 1; border-bottom: 0; }
+.m-sub-toggle { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: #14213d; transition: transform .3s ease, color .25s; }
+.m-has-sub.is-open .m-sub-toggle { transform: rotate(180deg); color: #e31b23; }
+.m-sub { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.m-has-sub.is-open .m-sub { max-height: 340px; }
+.m-sub a { display: block; padding: 11px 0 11px 16px; font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: #3d4763; border-left: 2px solid #e6e9ef; transition: color .25s, border-color .25s; }
+.m-sub a:hover, .m-sub a.is-current { color: #e31b23; border-left-color: #e31b23; }
+.burger { position: relative; width: 20px; height: 14px; display: block; }
+.burger span { position: absolute; left: 0; height: 2px; width: 100%; background: #14213d; border-radius: 2px; transition: transform .3s ease, opacity .2s ease, top .3s ease; }
+.burger span:nth-child(1) { top: 0; } .burger span:nth-child(2) { top: 6px; width: 70%; } .burger span:nth-child(3) { top: 12px; }
+#menuBtn.is-open .burger span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+#menuBtn.is-open .burger span:nth-child(2) { opacity: 0; }
+#menuBtn.is-open .burger span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+.mobile-overlay { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+.mobile-overlay.is-open { opacity: 1; visibility: visible; }
+.mobile-menu { transform: translateX(100%); transition: transform .45s cubic-bezier(.7,0,.2,1); }
+.mobile-menu.is-open { transform: translateX(0); box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+.m-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; font-size: 17px; font-weight: 600; color: #14213d; border-bottom: 1px solid #eef1f5; transition: color .25s, padding .25s; }
+.m-link:hover { color: #e31b23; padding-left: 6px; }
+.m-link.is-active { color: #e31b23; }
+.mobile-menu li { opacity: 0; transform: translateX(20px); transition: opacity .4s ease, transform .4s ease; }
+.mobile-menu.is-open li { opacity: 1; transform: none; }
+.mobile-menu.is-open li:nth-child(1) { transition-delay: .10s; }
+.mobile-menu.is-open li:nth-child(2) { transition-delay: .14s; }
+.mobile-menu.is-open li:nth-child(3) { transition-delay: .18s; }
+.mobile-menu.is-open li:nth-child(4) { transition-delay: .22s; }
+.mobile-menu.is-open li:nth-child(5) { transition-delay: .26s; }
+.mobile-menu.is-open li:nth-child(6) { transition-delay: .30s; }
+.mobile-menu.is-open li:nth-child(7) { transition-delay: .34s; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 6px; font-size: 16px; font-weight: 600; background: #e31b23; color: #fff; box-shadow: 0 10px 30px -10px rgba(227,27,35,.7); transition: all .3s ease; white-space: nowrap; }
+.btn-primary:hover { background: #c3141b; transform: translateY(-2px); }
+.btn-primary svg { transition: transform .3s ease; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+/* ================= INNER PAGE BANNER (same as Overview page) ================= */
+.sec-line { display: inline-block; width: 38px; height: 3px; border-radius: 2px; background: #e31b23; }
+.page-banner {
+  background:
+    linear-gradient(90deg, rgba(13, 34, 84, .97) 0%, rgba(13, 34, 84, .9) 42%, rgba(13, 34, 84, .5) 100%),
+    url("images/plants/plants-banner.webp") center 42% / cover no-repeat;
+}
+.page-banner::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 70%); mask-image: linear-gradient(90deg, #000, transparent 70%);
+}
+.pb-title { font-size: 34px; font-weight: 700; line-height: 1.08; color: #fff; letter-spacing: -0.01em; }
+.pb-crumbs { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .8); }
+.pb-crumbs a:hover { color: #fff; }
+.pb-crumbs .cur { color: #fff; font-weight: 600; }
+@media (min-width: 1024px) {
+  .pb-title { font-size: clamp(36px, 3.4vw, 56px); }
+  .pb-crumbs { font-size: clamp(14px, 1vw, 16px); }
+}
+
+/* ===== Stat strip ===== */
+.mp-strip{position:relative;z-index:5;max-width:1240px;margin:24px auto 0;padding:0 18px}
+.mp-strip ul{display:grid;gap:1px;border-radius:18px;overflow:hidden;background:#dfe5f0;box-shadow:0 30px 60px -28px rgba(13,34,84,.55)}
+.mp-strip li{display:flex;align-items:center;gap:14px;padding:18px 22px;background:#fff}
+.mp-strip i{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:48px;height:48px;border-radius:12px;background:#13285a;color:#fff}
+.mp-strip i svg{width:24px;height:24px}
+.mp-strip b{display:block;font-size:17px;font-weight:700;color:#13285a;line-height:1.2}
+.mp-strip small{font-size:13px;font-weight:500;color:#2b3550}
+@media(min-width:768px){.mp-strip ul{grid-template-columns:repeat(3,1fr)}.mp-strip{margin-top:30px}}
+
+/* ===== Units carousel (headings sized like Infrastructure section) ===== */
+.mp-units{position:relative;margin-top:24px;padding:36px 0 40px;background:linear-gradient(180deg,#f7f8fb,#eef1f6);overflow:hidden}
+.mp-label{display:inline-flex;align-items:center;gap:12px;font-size:18px;font-weight:700;color:#e31b23;text-transform:uppercase}
+.mp-label::before{content:"";width:38px;height:3px;border-radius:2px;background:#e31b23}
+.mp-h2{margin-top:8px;font-size:32px;font-weight:700;line-height:1.12;letter-spacing:-.015em;color:#13285a}
+.mp-sub{margin-top:8px;font-size:16px;font-weight:500;line-height:1.5;color:#2b3550}
+.mp-head{padding:0 18px}
+.mp-car{position:relative;max-width:1100px;margin:22px auto 0;padding:0 10px}
+.mp-stage{position:relative;width:100%;aspect-ratio:2.6/1;touch-action:pan-y}
+.mp-slide{position:absolute;top:10%;left:8%;width:21%;height:80%;border-radius:12px;overflow:hidden;background:#0d2254;box-shadow:0 18px 30px -18px rgba(19,40,90,.6);opacity:0;z-index:0;cursor:pointer;transition:left .7s cubic-bezier(.65,0,.25,1),width .7s cubic-bezier(.65,0,.25,1),top .7s cubic-bezier(.65,0,.25,1),height .7s cubic-bezier(.65,0,.25,1),opacity .5s ease,box-shadow .5s}
+.mp-slide[data-o="-1"]{opacity:1;z-index:1}
+.mp-slide[data-o="1"],.mp-slide[data-o="2"],.mp-slide[data-o="3"]{left:71%}
+.mp-slide[data-o="1"]{opacity:1;z-index:1}
+.mp-slide[data-o="0"]{left:30%;width:40%;top:0;height:100%;opacity:1;z-index:3;border:3px solid #fff;border-radius:18px;cursor:default;box-shadow:0 26px 46px -20px rgba(19,40,90,.7),0 0 0 1px rgba(19,40,90,.1)}
+.mp-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mp-slide[data-o="0"]:hover img{transform:scale(1.05)}
+.mp-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 6px 10px;text-align:center;color:#fff;background:linear-gradient(180deg,transparent,#0d2254 62%)}
+.mp-cap h3{font-size:clamp(11px,1.5vw,22px);font-weight:700;line-height:1.15}
+.mp-loc{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:3px;font-size:clamp(8px,.95vw,14px);font-weight:500}
+.mp-loc svg{width:1.15em;height:1.15em;color:#fff;flex-shrink:0}
+.mp-more{display:none}
+.mp-slide[data-o="0"] .mp-cap{padding-top:50px}
+.mp-slide[data-o="0"] h3{font-size:clamp(14px,1.9vw,28px)}
+.mp-slide[data-o="0"] .mp-more{display:inline-flex;align-items:center;gap:8px;margin-top:8px;height:clamp(26px,2.7vw,42px);padding:0 clamp(12px,1.5vw,24px);border-radius:8px;background:#fff;color:#0d2254;font-size:clamp(10px,1.05vw,15px);font-weight:700;transition:background .3s,color .3s}
+.mp-slide[data-o="0"] .mp-more:hover{background:#e31b23;color:#fff}
+.mp-more svg{width:1.2em;height:1.2em}
+.mp-arrow{position:absolute;top:50%;z-index:6;width:clamp(36px,4.6vw,60px);height:clamp(36px,4.6vw,60px);margin-top:calc(clamp(36px,4.6vw,60px)/-2);border-radius:50%;background:#fff;color:#13285a;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -8px rgba(19,40,90,.5);transition:background .3s,color .3s,transform .3s}
+.mp-arrow:hover{background:#e31b23;color:#fff;transform:scale(1.08)}
+.mp-arrow svg{width:46%;height:46%}
+.mp-prev{left:1.5%}.mp-next{right:1.5%}
+.mp-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.mp-dots button{width:11px;height:11px;border-radius:99px;background:#b9c3d8;transition:all .3s}
+.mp-dots button.is-active{width:28px;background:#13285a}
+@media(min-width:1024px){.mp-units{margin-top:clamp(24px,2vw,36px);padding:clamp(36px,3.2vw,54px) 0 clamp(36px,3.2vw,54px)}
+.mp-label{font-size:clamp(15px,1.31vw,22px)}.mp-h2{font-size:clamp(26px,2.85vw,48px)}.mp-sub{font-size:clamp(15px,1.3vw,22px)}
+.mp-car{margin-top:clamp(20px,1.8vw,30px);padding:0 2%}.mp-stage{aspect-ratio:3.5/1}}
+
+/* ===== Quote ===== */
+.mp-quote{position:relative;overflow:hidden;margin:26px 18px 0;border-radius:24px;background:radial-gradient(60% 140% at 0% 0%,rgba(64,120,210,.35),transparent 70%),linear-gradient(100deg,#081428,#0d2254 60%,#13285a);color:#fff}
+.mp-quote::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:5px;border-radius:0 4px 4px 0;background:#e31b23}
+.mp-quote::after{content:"";position:absolute;top:0;right:0;bottom:0;width:34%;background:url("images/main-building.webp") 40% center/cover no-repeat;opacity:.2;mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.mp-quote .in{position:relative;z-index:2;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+.mp-quote svg{width:46px;height:46px;color:#e31b23}
+.mp-quote p{font-size:clamp(17px,4.6vw,24px);font-weight:600;line-height:1.5;max-width:900px}
+.mp-quote .hl{color:#e31b23;font-weight:700}
+@media(min-width:1024px){.mp-quote{margin:clamp(24px,2.2vw,36px) clamp(32px,4vw,72px) 0}.mp-quote .in{flex-direction:row;align-items:center;gap:clamp(24px,2.6vw,44px);padding:clamp(24px,2vw,36px) clamp(36px,4vw,64px)}.mp-quote svg{width:clamp(52px,4.4vw,72px);height:clamp(52px,4.4vw,72px);flex-shrink:0}.mp-quote p{font-size:clamp(19px,1.9vw,30px)}}
+
+/* ===== Features ===== */
+.mp-feat{max-width:1600px;margin:0 auto;padding:24px 18px 40px}
+.mp-feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mp-fi{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px 20px;border-radius:16px;background:#fff;border:1px solid #e3e8f0;box-shadow:0 18px 36px -26px rgba(19,40,90,.45);transition:transform .35s,border-color .35s}
+.mp-fi:hover{transform:translateY(-5px);border-color:#e31b23}
+.mp-fi i{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#13285a;color:#fff;transition:background .3s}
+.mp-fi:hover i{background:#e31b23}.mp-fi i svg{width:26px;height:26px}
+.mp-fi span{font-size:clamp(15px,4vw,18px);font-weight:700;line-height:1.2;color:#13285a}
+@media(min-width:1024px){.mp-feat{padding:clamp(24px,2vw,36px) clamp(32px,4vw,72px) clamp(36px,3.2vw,54px)}.mp-feat-grid{grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.3vw,22px)}.mp-fi{padding:clamp(22px,2vw,32px)}.mp-fi span{font-size:clamp(16px,1.3vw,21px)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* ===== Footer (from site) ===== */
+.site-footer { background: #0d2254; color: #fff; }
+.ft-logo { display: flex; align-items: center; gap: 14px; }
+.ft-logo .ft-emblem { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.55), 0 8px 20px rgba(0,0,0,.35); }
+.ft-logo .ft-name { width: 190px; height: auto; }
+.ft-cert { font-size: 14px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,.95); }
+.ft-social { display: flex; gap: 12px; }
+.ft-social a { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); color: #fff; transition: background .3s ease, border-color .3s ease, transform .3s ease; }
+.ft-social a:hover { background: #e31b23; border-color: #e31b23; transform: translateY(-3px); }
+.ft-social svg { width: 46%; height: 46%; }
+.ft-col-title { font-size: 18px; font-weight: 700; color: #fff; }
+.ft-links { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.ft-links a { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.92); transition: color .25s ease, padding .25s ease; }
+.ft-links a:hover { color: #fff; padding-left: 4px; text-decoration: underline; text-decoration-color: #e31b23; text-underline-offset: 4px; }
+.ft-contact { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ft-contact a, .ft-contact div { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.92); }
+.ft-contact a:hover { color: #fff; }
+.ft-contact .ft-ic { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); transition: background .3s ease, border-color .3s ease; }
+.ft-contact a:hover .ft-ic { background: #e31b23; border-color: #e31b23; }
+.ft-ic svg { width: 50%; height: 50%; }
+.ft-divider { border-color: rgba(255,255,255,.55); }
+.ft-bottom { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.92); }
+.ft-bottom nav a { transition: color .25s ease; }
+.ft-bottom nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: #e31b23; text-underline-offset: 4px; }
+.ft-sep { width: 1px; height: 14px; background: rgba(255,255,255,.7); }
+@media (min-width: 1024px) {
+  .ft-col + .ft-col { border-left: 2px solid rgba(255,255,255,.75); }
+  .ft-logo { gap: clamp(10px,1vw,16px); }
+  .ft-logo .ft-emblem { width: clamp(56px,5.2vw,84px); height: clamp(56px,5.2vw,84px); }
+  .ft-logo .ft-name { width: clamp(150px,13.5vw,224px); }
+  .ft-cert { font-size: clamp(12px,1.05vw,17px); }
+  .ft-social { gap: clamp(10px,1vw,16px); }
+  .ft-social a { width: clamp(36px,3.15vw,52px); height: clamp(36px,3.15vw,52px); }
+  .ft-col-title { font-size: clamp(16px,1.55vw,25px); }
+  .ft-links { margin-top: clamp(12px,1.3vw,22px); gap: clamp(4px,.5vw,8px); }
+  .ft-links a { font-size: clamp(13px,1.2vw,19.5px); }
+  .ft-contact { margin-top: clamp(12px,1.3vw,22px); gap: clamp(8px,.85vw,14px); }
+  .ft-contact a, .ft-contact div { font-size: clamp(11.5px,1vw,16px); gap: clamp(10px,1vw,16px); }
+  .ft-contact .ft-ic { width: clamp(28px,2.7vw,44px); height: clamp(28px,2.7vw,44px); }
+  .ft-bottom { font-size: clamp(12px,1vw,16px); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.has-dd.dd-right .dd-panel { left: auto; right: -18px; }
+/* ===== Mobile menu: drop-down panel under the header (instead of side drawer) ===== */
+@media (max-width: 1023px) {
+  #mobileMenu.mobile-menu {
+    top: 68px; left: 0; right: 0; width: auto; max-width: none; height: auto;
+    max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px); overflow-y: auto;
+    border-top: 1px solid #eef1f5; border-radius: 0 0 18px 18px;
+    box-shadow: 0 24px 40px -18px rgba(13, 34, 84, .35);
+    transform: translateY(-14px); opacity: 0; visibility: hidden;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s ease, visibility .35s;
+  }
+  #mobileMenu.mobile-menu.is-open { transform: none; opacity: 1; visibility: visible; box-shadow: 0 24px 40px -18px rgba(13, 34, 84, .35); }
+  #mobileMenu > div { height: auto; padding: 6px 20px 14px; }
+  #mobileMenu .m-link { padding: 13px 0; font-size: 15.5px; }
+  #mobileMenu .m-link:hover { padding-left: 4px; }
+  #mobileMenu .m-sub a { padding: 10px 0 10px 14px; font-size: 13px; }
+  #mobileMenu li { transform: translateY(-6px); }
+  #mobileMenu.is-open li { transform: none; }
+  #mobileMenu li:last-child > .m-link, #mobileMenu li:last-child .m-row { border-bottom: 0; }
+  #mobileOverlay { top: 68px; background: rgba(8, 20, 40, .35); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+  </style>
+</head>
+<body class="font-sans antialiased text-ink bg-white">
+
+  <!-- ================= HEADER ================= -->
+  <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50 bg-white">
+    <div class="mx-auto flex h-[68px] lg:h-[80px] max-w-site items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12">
+      <!-- Logo -->
+      <a href="index.html" class="shrink-0" aria-label="Victora Industries home">
+        <img src="images/vclogo.png" alt="Victora Industries Pvt. Ltd. – An IATF 16949, ISO 9001, ISO 45001 Certified Company"
+             class="h-[42px] sm:h-[46px] lg:h-[62px] xl:h-[68px] w-auto" />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:block" aria-label="Main navigation">
+        <ul class="flex items-center gap-6 xl:gap-[30px]">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="has-dd">
+            <a href="overview.html" class="nav-link is-active" aria-haspopup="true">Company<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="overview.html" role="menuitem">Overview</a>
+              <a href="milestones.html" role="menuitem">Key Milestones</a>
+              <a href="manufacturing-plants.html" role="menuitem" class="is-current" aria-current="page">Manufacturing Plants</a>
+              <a href="future-plans.html" role="menuitem">Future Plans</a>
+            </div>
+          </li>
+          <li class="has-dd">
+            <a href="#" class="nav-link" aria-haspopup="true">Infrastructure<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="press-shop.html" role="menuitem">Press Shop</a>
+              <a href="weld-shop.html" role="menuitem">Weld Shop</a>
+              <a href="flexible-mfg.html" role="menuitem">Flexible Mfg.</a>
+              <a href="tool-design.html" role="menuitem">Tool Design</a>
+              <a href="tool-room.html" role="menuitem">Tool Room</a>
+              <a href="elevator-mfg.html" role="menuitem">Elevator Mfg.</a>
+            </div>
+          </li>
+          <li><a href="customers.html" class="nav-link">Customers</a></li>
+          <li><a href="csr.html" class="nav-link">CSR</a></li>
+          <li><a href="careers.html" class="nav-link">Careers</a></li>
+          <li class="has-dd dd-right">
+            <a href="contact.html" class="nav-link" aria-haspopup="true">Contact Us<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="locations.html" role="menuitem">Locations</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Spacer to balance layout on xl like reference -->
+      <div class="hidden 2xl:block w-[220px]"></div>
+
+      <!-- Mobile toggle -->
+      <button id="menuBtn" class="lg:hidden relative h-11 w-11 rounded-full border border-slate-200 flex items-center justify-center"
+              aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="burger"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="mobileOverlay" class="mobile-overlay fixed inset-0 z-40 bg-navy-900/60 backdrop-blur-sm lg:hidden"></div>
+  <aside id="mobileMenu" class="mobile-menu fixed right-0 top-0 z-[45] h-full w-[84%] max-w-[360px] bg-white lg:hidden" aria-hidden="true">
+    <div class="flex h-full flex-col pt-[88px] pb-8 px-7">
+      <ul class="space-y-1">
+        <li><a href="index.html" class="m-link">Home</a></li>
+        <li class="m-has-sub is-open">
+          <div class="m-row">
+            <a href="overview.html" class="m-link is-active">Company</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Company pages" aria-expanded="true"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="overview.html">Overview</a>
+            <a href="milestones.html">Key Milestones</a>
+            <a href="manufacturing-plants.html" class="is-current" aria-current="page">Manufacturing Plants</a>
+            <a href="future-plans.html">Future Plans</a>
+          </div>
+        </li>
+        <li class="m-has-sub">
+          <div class="m-row">
+            <a href="#" class="m-link">Infrastructure</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Infrastructure pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="press-shop.html">Press Shop</a>
+            <a href="weld-shop.html">Weld Shop</a>
+            <a href="flexible-mfg.html">Flexible Mfg.</a>
+            <a href="tool-design.html">Tool Design</a>
+            <a href="tool-room.html">Tool Room</a>
+            <a href="elevator-mfg.html">Elevator Mfg.</a>
+          </div>
+        </li>
+        <li><a href="customers.html" class="m-link">Customers</a></li>
+        <li><a href="csr.html" class="m-link">CSR</a></li>
+        <li><a href="careers.html" class="m-link">Careers</a></li>
+        <li class="m-has-sub">
+          <div class="m-row">
+            <a href="contact.html" class="m-link">Contact Us</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Contact pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="locations.html">Locations</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= PAGE BANNER (same as Overview) ================= -->
+    <section class="page-banner relative overflow-hidden pt-[68px] lg:pt-[80px]">
+      <div class="relative z-10 mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-[clamp(24px,4.6vw,78px)] py-12 sm:py-14 lg:py-[clamp(52px,5vw,88px)]">
+        <div class="reveal">
+          <div class="flex items-center gap-4">
+            <span class="sec-line"></span>
+            <span class="text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.14em] text-white/85">Company</span>
+          </div>
+          <h1 class="pb-title mt-4">Manufacturing Plants</h1>
+          <nav class="pb-crumbs mt-4 flex items-center gap-2" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <svg class="h-3.5 w-3.5 text-brand" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg>
+            <span>Company</span>
+            <svg class="h-3.5 w-3.5 text-brand" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg>
+            <span class="cur" aria-current="page">Manufacturing Plants</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <div class="mp-strip"><ul>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5h6v16Z"/></svg></i><div><b>6 Manufacturing Units</b><small>Built for Excellence</small></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><div><b>Greater Noida, U.P.</b><small>Designed for the Future</small></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></i><div><b>IATF 16949 · ISO 9001</b><small>ISO 45001 Certified</small></div></li>
+    </ul></div>
+
+    <section id="units" class="mp-units">
+      <div class="mp-head reveal text-center"><span class="mp-label">Our Manufacturing Units</span><h2 class="mp-h2">Built for Excellence, Designed for the Future</h2><p class="mp-sub">Six units working together to deliver precision, quality and scale.</p></div>
+      <div class="mp-car reveal" id="unitCar" style="--d:120ms">
+        <div class="mp-stage" id="unitStage">
+          <article class="mp-slide" data-o="-1"><img src="images/plants/unit1.png" alt="Unit-1" loading="lazy" /><div class="mp-cap"><h3>Unit-1</h3><div class="mp-loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></div><a href="locations.html" class="mp-more">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+          <article class="mp-slide" data-o="0"><img src="images/plants/unit2.png" alt="Unit-2" loading="lazy" /><div class="mp-cap"><h3>Unit-2</h3><div class="mp-loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></div><a href="locations.html" class="mp-more">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+          <article class="mp-slide" data-o="1"><img src="images/plants/unit3.jpg" alt="Unit-3" loading="lazy" /><div class="mp-cap"><h3>Tool Room Division</h3><div class="mp-loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></div><a href="locations.html" class="mp-more">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+          <article class="mp-slide" data-o="2"><img src="images/plants/unit4.jpg" alt="Unit-4" loading="lazy" /><div class="mp-cap"><h3>Victora Auto Parts</h3><div class="mp-loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></div><a href="locations.html" class="mp-more">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+          <article class="mp-slide" data-o="2"><img src="images/plants/unit6.png" alt="Unit-5" loading="lazy" /><div class="mp-cap"><h3>VTEPL Unit 5</h3><div class="mp-loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></div><a href="locations.html" class="mp-more">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+          <article class="mp-slide" data-o="2"><img src="images/plants/unit5.png" alt="Tool Room Division" loading="lazy" /><div class="mp-cap"><h3>Elevator Division</h3><div class="mp-loc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></div><a href="locations.html" class="mp-more">Know More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+        </div>
+        <button class="mp-arrow mp-prev" id="unitPrev" aria-label="Previous unit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="mp-arrow mp-next" id="unitNext" aria-label="Next unit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="mp-dots" id="unitDots"></div>
+      </div>
+    </section>
+
+    <section class="mp-quote reveal"><div class="in"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M20 10C11.7 13.3 6 20.4 6 29.5 6 35 9.4 38 13.6 38c3.9 0 6.9-2.9 6.9-6.8 0-3.8-2.7-6.5-6.3-6.5-.7 0-1.4.1-1.8.3.8-4.4 4.7-9 9.6-11.3L20 10Zm22 0c-8.3 3.3-14 10.4-14 19.5 0 5.5 3.4 8.5 7.6 8.5 3.9 0 6.9-2.9 6.9-6.8 0-3.8-2.7-6.5-6.3-6.5-.7 0-1.4.1-1.8.3.8-4.4 4.7-9 9.6-11.3L42 10Z"/></svg><p>Having instilled a strong belief in “Doing the Right Things Right the First Time” throughout the fabric of the company, we take great pride in not just satisfying, but in <span class="hl">delighting our customers.</span></p></div></section>
+
+    <section class="mp-feat"><div class="mp-feat-grid">
+      <div class="mp-fi reveal"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></i><span>Quality Assurance</span></div>
+      <div class="mp-fi reveal" style="--d:80ms"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></i><span>Advanced Technology</span></div>
+      <div class="mp-fi reveal" style="--d:160ms"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.8-3.8a2.8 2.8 0 0 0-4 0l-.7.7a1.4 1.4 0 0 1-2-2l2.8-2.8a4.8 4.8 0 0 1 5.7-.8l.5.3a4 4 0 0 0 2 .5H20"/><path d="m3 16 2.5 0 2 2a1.4 1.4 0 0 0 2-2L6 13.5M3 8h1.5M21 8h-1"/></svg></i><span>Customer Focus</span></div>
+      <div class="mp-fi reveal" style="--d:240ms"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></i><span>Global Presence</span></div>
+    </div></section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer relative overflow-hidden">
+    <div class="relative mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-[clamp(24px,2.6vw,44px)]">
+      <div class="grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.75fr_1fr_1.05fr] lg:gap-0 lg:py-[clamp(16px,1.6vw,26px)]">
+
+        <!-- Brand -->
+        <div class="ft-col lg:pr-[2vw]">
+          <a href="index.html" class="ft-logo" aria-label="Victora Industries Pvt. Ltd. home">
+            <img class="ft-emblem" src="images/group/victora-v.png" alt="" />
+            <img class="ft-name" src="images/footer-logo-text.png" alt="Victora Industries Pvt. Ltd." />
+          </a>
+          <p class="ft-cert mt-5 lg:mt-[1.5vw] xl:mt-[min(1.5vw,24px)]">An IATF 16949, ISO 9001, ISO 45001<br />Certified Company</p>
+          <div class="ft-social mt-6 lg:mt-[2vw] xl:mt-[min(2vw,32px)]">
+            <a href="https://www.linkedin.com/company/victora-tool-engineers-pvt.-ltd" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.49h-4v-4.87c0-1.16-.02-2.66-1.67-2.66-1.67 0-1.93 1.27-1.93 2.58v4.95h-4v-11Z"/></svg></a>
+            <a href="https://www.youtube.com/channel/UCFNjZY8sNBQBSqbePH2XYCg" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9L15.5 12l-5.7 3.1Z"/></svg></a>
+            <a href="https://www.instagram.com/victoratool" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/victoratool" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14Z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="ft-col lg:pl-[2.4vw]">
+          <h3 class="ft-col-title">Quick Links</h3>
+          <nav class="ft-links" aria-label="Quick links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About Us</a>
+            <a href="customers.html">Customers</a>
+            <a href="index.html#infrastructure">Infrastructure</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Solutions -->
+        <div class="ft-col lg:pl-[1.8vw]">
+          <h3 class="ft-col-title">Our Solutions</h3>
+          <nav class="ft-links" aria-label="Our solutions">
+            <a href="index.html#infrastructure">Sheet Metal Components</a>
+            <a href="tool-room.html">Dies, Tools &amp; Panel Checkers</a>
+            <a href="press-shop.html">Press Shop &amp; Metal Forming</a>
+            <a href="weld-shop.html">Welding &amp; Fabrication</a>
+            <a href="flexible-mfg.html">Flexible Manufacturing</a>
+            <a href="tool-design.html">Tool Design &amp; Tool Room</a>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div class="ft-col lg:pl-[2.2vw]">
+          <h3 class="ft-col-title">Contact Us</h3>
+          <div class="ft-contact">
+            <a href="tel:+911294707000"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><span>+91-129-4707000, +91-9899542120</span></a>
+            <a href="mailto:info@victoraindustries.com"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>info@victoraindustries.com</span></a>
+            <div><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Faridabad, Haryana - 121001</span></div>
+            <a href="https://www.victoraindustries.com" target="_blank" rel="noopener"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></span><span>www.victoraindustries.com</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="ft-divider border-t"></div>
+      <div class="ft-bottom flex flex-col items-center gap-3 py-4 text-center sm:flex-row sm:justify-between sm:text-left lg:py-[clamp(10px,1vw,16px)]">
+        <p>&copy; 2026 Victora Industries Pvt. Ltd. All rights reserved.</p>
+        <nav class="flex items-center gap-3 sm:gap-[clamp(12px,1.1vw,18px)]" aria-label="Legal">
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+(() => {
+  /* Header shadow */
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Mobile menu */
+  const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), overlay = document.getElementById('mobileOverlay');
+  const setMenu = (open) => {
+    menuBtn.classList.toggle('is-open', open); menu.classList.toggle('is-open', open); overlay.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open)); document.body.classList.toggle('no-scroll', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  overlay.addEventListener('click', () => setMenu(false));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.querySelectorAll('.m-sub-toggle').forEach((btn) => btn.addEventListener('click', () => {
+    const open = btn.closest('.m-has-sub').classList.toggle('is-open'); btn.setAttribute('aria-expanded', String(open));
+  }));
+
+  /* Units carousel */
+  const sl=[...document.querySelectorAll('.mp-slide')],N=sl.length,dotsEl=document.getElementById('unitDots'),car=document.getElementById('unitCar');
+  let cur=1,tm;
+  dotsEl.innerHTML=sl.map((_,i)=>`<button data-i="${i}" aria-label="Show unit ${i+1}"></button>`).join('');
+  const paint=()=>{sl.forEach((el,i)=>{let d=((i-cur)%N+N)%N;if(d>N/2)d-=N;el.dataset.o=d;});[...dotsEl.children].forEach((b,i)=>b.classList.toggle('is-active',i===cur));};
+  const go=(i)=>{cur=((i%N)+N)%N;paint();};
+  const play=()=>{clearInterval(tm);tm=setInterval(()=>go(cur+1),2500);};
+  document.getElementById('unitPrev').onclick=()=>{go(cur-1);play();};
+  document.getElementById('unitNext').onclick=()=>{go(cur+1);play();};
+  dotsEl.onclick=(e)=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);play();}};
+  sl.forEach((el,i)=>el.addEventListener('click',(e)=>{if(el.dataset.o!=='0'){e.preventDefault();go(i);play();}}));
+  car.addEventListener('mouseenter',()=>clearInterval(tm));car.addEventListener('mouseleave',play);
+  let sx=null;car.addEventListener('touchstart',(e)=>{sx=e.touches[0].clientX;},{passive:true});
+  car.addEventListener('touchend',(e)=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));play();}sx=null;});
+  paint();play();
+
+  /* Scroll reveal */
+  const rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});rv.forEach((el)=>io.observe(el));}else{rv.forEach((el)=>el.classList.add('is-visible'));}
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victora Industries Pvt. Ltd. | Industrial Automation Solutions</title>
+  <meta name="description" content="Victora Industries designs and delivers innovative automation solutions that help industries achieve higher productivity, precision and efficiency." />
+  <link rel="icon" type="image/png" href="images/vimg.png" />
+  <link rel="apple-touch-icon" href="images/vimg.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+          colors: {
+            navy: { DEFAULT: '#0d1d3a', 700: '#13284d', 900: '#081428' },
+            ink: '#14213d',
+            heading: '#13285a',
+            brand: { DEFAULT: '#e31b23', dark: '#c3141b' },
+          },
+          maxWidth: { site: '1680px' },
+        },
+      },
+    };
+  </script>
+  <style>
+/* ===== Victora Industries – Navbar & Hero ===== */
+
+html { scroll-behavior: smooth; }
+body.no-scroll { overflow: hidden; }
+
+/* ---------- Header ---------- */
+.site-header { transition: box-shadow .3s ease; }
+.site-header.is-scrolled { box-shadow: 0 6px 30px rgba(13, 29, 58, .10); }
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 26px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #14213d;
+  transition: color .25s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: #e31b23;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .35s cubic-bezier(.7, 0, .2, 1);
+}
+.nav-link:hover { color: #e31b23; }
+.nav-link:hover::after,
+.nav-link.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav-link.is-active:hover { color: #14213d; }
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav-link { font-size: 13.5px; }
+}
+
+/* Company dropdown */
+.has-dd { position: relative; }
+.dd-caret { display: inline-block; width: 10px; height: 10px; margin-left: 6px; vertical-align: 1px; transition: transform .3s ease; }
+.has-dd:hover .dd-caret, .has-dd:focus-within .dd-caret { transform: rotate(180deg); }
+.has-dd:hover > .nav-link, .has-dd:focus-within > .nav-link { color: #e31b23; }
+.has-dd:hover > .nav-link::after, .has-dd:focus-within > .nav-link::after { transform: scaleX(1); transform-origin: left; }
+.dd-panel {
+  position: absolute; left: -18px; top: 100%; min-width: 270px; z-index: 60;
+  background: #fff; border-radius: 0 0 10px 10px; overflow: hidden;
+  border-top: 3px solid #e31b23;
+  box-shadow: 0 24px 48px -16px rgba(13, 29, 58, .28), 0 0 0 1px rgba(13, 29, 58, .05);
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity .25s ease, transform .3s ease, visibility .25s;
+}
+.has-dd:hover .dd-panel, .has-dd:focus-within .dd-panel { opacity: 1; visibility: visible; transform: none; }
+.dd-panel a {
+  position: relative; display: block; padding: 15px 22px;
+  font-size: 14px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #14213d;
+  border-bottom: 1px solid #e6e9ef; transition: color .25s ease, background .25s ease, padding .25s ease;
+}
+.dd-panel a:last-child { border-bottom: 0; }
+.dd-panel a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #e31b23; transform: scaleY(0); transition: transform .25s ease; }
+.dd-panel a:hover, .dd-panel a.is-current { color: #e31b23; background: #f7f8fb; padding-left: 28px; }
+.dd-panel a:hover::before, .dd-panel a.is-current::before { transform: scaleY(1); }
+
+/* Mobile submenu */
+.m-row { display: flex; align-items: center; border-bottom: 1px solid #eef1f5; }
+.m-row .m-link { flex: 1; border-bottom: 0; }
+.m-sub-toggle { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: #14213d; transition: transform .3s ease, color .25s; }
+.m-has-sub.is-open .m-sub-toggle { transform: rotate(180deg); color: #e31b23; }
+.m-sub { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.m-has-sub.is-open .m-sub { max-height: 340px; }
+.m-sub a { display: block; padding: 11px 0 11px 16px; font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: #3d4763; border-left: 2px solid #e6e9ef; transition: color .25s, border-color .25s; }
+.m-sub a:hover, .m-sub a.is-current { color: #e31b23; border-left-color: #e31b23; }
+
+/* Burger */
+.burger { position: relative; width: 20px; height: 14px; display: block; }
+.burger span {
+  position: absolute; left: 0; height: 2px; width: 100%;
+  background: #14213d; border-radius: 2px;
+  transition: transform .3s ease, opacity .2s ease, top .3s ease;
+}
+.burger span:nth-child(1) { top: 0; }
+.burger span:nth-child(2) { top: 6px; width: 70%; }
+.burger span:nth-child(3) { top: 12px; }
+#menuBtn.is-open .burger span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+#menuBtn.is-open .burger span:nth-child(2) { opacity: 0; }
+#menuBtn.is-open .burger span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+/* Mobile drawer */
+.mobile-overlay { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+.mobile-overlay.is-open { opacity: 1; visibility: visible; }
+.mobile-menu { transform: translateX(100%); transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.mobile-menu.is-open { transform: translateX(0); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25); }
+
+.m-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+  font-size: 17px; font-weight: 600; color: #14213d;
+  border-bottom: 1px solid #eef1f5;
+  transition: color .25s, padding .25s;
+}
+.m-link:hover { color: #e31b23; padding-left: 6px; }
+.m-link.is-active { color: #e31b23; }
+.mobile-menu li { opacity: 0; transform: translateX(20px); transition: opacity .4s ease, transform .4s ease; }
+.mobile-menu.is-open li { opacity: 1; transform: none; }
+.mobile-menu.is-open li:nth-child(1) { transition-delay: .10s; }
+.mobile-menu.is-open li:nth-child(2) { transition-delay: .14s; }
+.mobile-menu.is-open li:nth-child(3) { transition-delay: .18s; }
+.mobile-menu.is-open li:nth-child(4) { transition-delay: .22s; }
+.mobile-menu.is-open li:nth-child(5) { transition-delay: .26s; }
+.mobile-menu.is-open li:nth-child(6) { transition-delay: .30s; }
+.mobile-menu.is-open li:nth-child(7) { transition-delay: .34s; }
+
+/* ---------- Hero panel ---------- */
+.hero-panel {
+  background:
+    linear-gradient(180deg, rgba(10, 24, 50, .92) 0%, rgba(13, 29, 58, .96) 100%),
+    url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=60") center/cover no-repeat;
+}
+.hero-panel::before {
+  /* subtle industrial grid texture */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
+}
+
+.hero-title {
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+  font-size: clamp(36px, 9vw, 52px);
+}
+@media (min-width: 640px)  { .hero-title { font-size: 56px; } }
+@media (min-width: 1024px) { .hero-title { font-size: clamp(42px, 3.75vw, 64px); } }
+
+.hero-text {
+  margin-top: 22px;
+  color: rgba(255, 255, 255, .92);
+  font-weight: 500;
+  line-height: 1.55;
+  font-size: 16px;
+  max-width: 470px;
+}
+@media (min-width: 640px)  { .hero-text { font-size: 18px; } }
+@media (min-width: 1024px) { .hero-text { font-size: clamp(15px, 1.12vw, 19px); margin-top: 20px; } }
+
+/* Slides */
+#slides { display: grid; }
+.slide { grid-area: 1 / 1; visibility: hidden; }
+.slide.is-active { visibility: visible; }
+.slide .anim {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: 0ms;
+}
+.slide.is-active .anim {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--d, 0ms);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 22px;
+  border-radius: 6px;
+  font-size: 16px; font-weight: 600;
+  transition: all .3s ease;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: #e31b23; color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(227, 27, 35, .7);
+}
+.btn-primary:hover { background: #c3141b; transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(227, 27, 35, .85); }
+.btn-primary:hover svg { transform: translateX(4px); }
+.btn-primary svg { transition: transform .3s ease; }
+.btn-outline { color: #fff; border: 1.5px solid rgba(255, 255, 255, .9); padding: 0 28px; }
+.btn-outline:hover { background: #fff; color: #0d1d3a; transform: translateY(-2px); }
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .btn-primary, .btn-outline { height: 46px; padding: 0 16px; font-size: 15px; gap: 8px; }
+}
+
+/* Slider controls */
+.arrow-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, .85); color: #fff;
+  transition: all .3s ease;
+}
+.arrow-btn:hover { background: #e31b23; border-color: #e31b23; }
+
+.dot {
+  position: relative;
+  font-size: 19px; font-weight: 600;
+  color: rgba(255, 255, 255, .45);
+  padding: 4px 2px;
+  transition: color .3s ease;
+}
+.dot::after {
+  content: ""; position: absolute; left: -8px; right: -8px; bottom: -10px; height: 3px;
+  background: #e31b23; border-radius: 2px;
+  transform: scaleX(0); transition: transform .4s ease;
+}
+.dot:hover { color: rgba(255, 255, 255, .8); }
+.dot.is-active { color: #fff; }
+.dot.is-active::after { transform: scaleX(1); }
+.dash { width: 22px; height: 2px; background: rgba(255, 255, 255, .45); }
+
+/* ---------- Watch video ---------- */
+.play-ring::before,
+.play-ring::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, .85);
+}
+.play-ring::after { inset: 0; border-color: rgba(255,255,255,.7); animation: pulse 2.2s ease-out infinite; }
+@keyframes pulse {
+  0%   { transform: scale(1);   opacity: .8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.watch-btn:hover .play-ring { transform: scale(1.06); }
+.play-ring { transition: transform .3s ease; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+/* ---------- Modal ---------- */
+.video-modal { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+.video-modal.is-open { opacity: 1; visibility: visible; }
+.video-modal .modal-inner { transform: scale(.94); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.video-modal.is-open .modal-inner { transform: scale(1); }
+
+/* ---------- About section ---------- */
+.about-section { background: #ffffff; }
+.about-title {
+  font-weight: 700;
+  color: #13285a;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-size: clamp(28px, 6.5vw, 34px);
+}
+@media (min-width: 640px)  { .about-title { font-size: 38px; } }
+@media (min-width: 1024px) { .about-title { font-size: clamp(30px, 2.3vw, 40px); } }
+
+.feature-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; flex-shrink: 0;
+  color: #e31b23;
+  transition: transform .35s ease;
+}
+.feature-item:hover .feature-icon { transform: rotate(-8deg) scale(1.08); }
+
+.btn-navy {
+  display: inline-flex; align-items: center; gap: 30px;
+  height: 56px; padding: 0 26px;
+  border-radius: 10px;
+  background: #13285a; color: #fff;
+  font-size: 17px; font-weight: 500;
+  box-shadow: 0 12px 28px -12px rgba(19, 40, 90, .6);
+  transition: all .3s ease;
+}
+.btn-navy svg { transition: transform .3s ease; }
+.btn-navy:hover { background: #e31b23; transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(227, 27, 35, .7); }
+.btn-navy:hover svg { transform: translateX(4px); }
+
+.exp-badge { box-shadow: 0 18px 40px -14px rgba(227, 27, 35, .75); }
+
+
+@media (max-width: 639px) {
+  #about .ab-btn { height: 50px; font-size: 16px; font-weight: 600; gap: 12px; border-radius: 8px; }
+  #about .ab-btn svg { width: 20px; height: 20px; }
+}
+/* About text scales with the image column on laptops/desktops so both columns stay the same height */
+@media (min-width: 1024px) {
+  #about .ab-label   { font-size: clamp(14px, 1.13vw, 19px); }
+  #about .about-title { font-size: clamp(26px, 2.25vw, 38px); margin-top: clamp(4px, .4vw, 8px); }
+  #about .ab-para    { font-size: clamp(14px, 1.07vw, 18px); line-height: 1.55; margin-top: clamp(10px, .9vw, 16px); max-width: 600px; }
+  #about .ab-list    { margin-top: clamp(14px, 1.5vw, 26px); }
+  #about .ab-list > li + li { margin-top: clamp(6px, .75vw, 13px); }
+  #about .ab-list > li { gap: clamp(14px, 1.6vw, 28px); }
+  #about .feature-icon { width: clamp(28px, 2.25vw, 38px); height: clamp(28px, 2.25vw, 38px); }
+  #about .feature-icon svg { width: 100%; height: 100%; }
+  #about .ab-feature { font-size: clamp(13px, .95vw, 16px); }
+  #about .ab-btn     { height: clamp(42px, 2.9vw, 50px); font-size: clamp(13px, .92vw, 15.5px); gap: clamp(16px, 1.5vw, 26px); padding: 0 clamp(18px, 1.4vw, 24px); margin-top: clamp(18px, 1.7vw, 30px); }
+  #about .ab-btn svg { width: clamp(18px, 1.3vw, 22px); height: clamp(18px, 1.3vw, 22px); }
+}
+
+/* ================= OUR MANUFACTURING ================= */
+.mf-section { background: linear-gradient(180deg, #f7f8fb 0%, #eef1f6 100%); }
+.sec-line { display: inline-block; width: 38px; height: 3px; border-radius: 2px; background: #e31b23; }
+.mf-label { font-size: 15px; font-weight: 700; color: #e31b23; text-transform: uppercase; }
+.mf-title { font-size: 34px; font-weight: 700; color: #13285a; line-height: 1.02; letter-spacing: -0.015em; }
+.mf-sub { font-size: 15px; font-weight: 500; color: #2b3550; }
+.btn-red {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: 44px; padding: 0 20px; border-radius: 6px;
+  background: #e31b23; color: #fff; font-size: 14px; font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgba(227, 27, 35, .7);
+  transition: all .3s ease; white-space: nowrap;
+}
+.btn-red svg { width: 18px; height: 18px; transition: transform .3s ease; }
+.btn-red:hover { background: #c3141b; transform: translateY(-2px); }
+.btn-red:hover svg { transform: translateX(4px); }
+
+.mf-stage { position: relative; width: 100%; aspect-ratio: 2.7 / 1; }
+.mf-panel {
+  position: absolute; overflow: hidden; border-radius: 12px;
+  transform: skewX(-20deg);
+  box-shadow: 0 22px 40px -22px rgba(19, 40, 90, .55);
+  border: 2px solid rgba(255, 255, 255, .9);
+}
+.mf-panel img {
+  position: absolute; top: 0; left: 50%; height: 100%; max-width: none; object-fit: cover;
+  transform: translateX(-50%) skewX(20deg);
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+  object-fit: fill;
+}
+.mf-panel:hover img { transform: translateX(-50%) skewX(20deg) scale(1.06); }
+.mf-frame {
+  position: absolute; border: 2px solid #e31b23; border-radius: 14px;
+  transform: skewX(-20deg); pointer-events: none;
+}
+.mf-frame-l { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.25), #000 45%, rgba(0,0,0,.35)); mask-image: linear-gradient(180deg, rgba(0,0,0,.25), #000 45%, rgba(0,0,0,.35)); opacity: .7; }
+
+@media (max-width: 639px) {
+  .mf-stage { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mf-frame { display: none; }
+  .mf-panel { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important;
+    aspect-ratio: 4 / 5; transform: none; border-radius: 14px; border-width: 3px; }
+  .mf-panel img { left: 0; width: 100% !important; transform: none; object-fit: cover; }
+  .mf-panel:hover img { transform: scale(1.05); }
+}
+.mf-features { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+@media (max-width: 639px) { .mf-feature:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 640px) { .mf-features { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px) { .mf-features { grid-template-columns: repeat(5, 1fr); } .mf-feature + .mf-feature { border-left: 1px solid #cfd6e2; } }
+.mf-feature { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 8px; }
+.mf-feature svg { width: 38px; height: 38px; color: #e31b23; transition: transform .35s ease; }
+.mf-feature:hover svg { transform: translateY(-4px); }
+.mf-feature span { margin-top: 10px; font-size: 14px; font-weight: 600; line-height: 1.4; color: #13285a; }
+
+/* ================= TRUSTED BY ================= */
+.tr-section {
+  background:
+    radial-gradient(60% 90% at 8% 105%, rgba(227, 27, 35, .28) 0%, rgba(227, 27, 35, 0) 60%),
+    radial-gradient(55% 80% at 50% -10%, rgba(64, 120, 210, .45) 0%, rgba(64, 120, 210, 0) 70%),
+    linear-gradient(100deg, #0f2453 0%, #14306a 45%, #102a5e 100%);
+}
+.tr-building {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 22%;
+  background: url("images/main-building.webp") 40% center / cover no-repeat;
+  opacity: .22; mix-blend-mode: luminosity;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+}
+.tr-title { font-size: 26px; font-weight: 700; line-height: 1.13; text-transform: uppercase; color: #fff; }
+.tr-sub { font-size: 15px; font-weight: 500; line-height: 1.48; color: rgba(255, 255, 255, .88); }
+
+.tr-logos { position: relative; padding-left: 9%; padding-right: 7%; }
+@media (min-width: 1024px) { .tr-logos { padding-left: 7%; padding-right: 4%; } }
+.tr-redline {
+  position: absolute; left: 3%; top: -4%; bottom: -4%; width: 3px; border-radius: 2px;
+  background: #e31b23; transform: skewX(-21.8deg); transform-origin: center;
+}
+.tr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; transform: skewX(-15.6deg); }
+.tr-card {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1.66 / 1; border-radius: 12px; background: #fff;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55), inset 0 -3px 8px rgba(19, 40, 90, .08);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.tr-card:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -14px rgba(0, 0, 0, .6); }
+.tr-card img { transform: skewX(15.6deg); width: 72%; height: 64%; object-fit: contain; }
+.tr-grid .tr-card:nth-child(n+4) { transform: translateX(-9%); }
+.tr-grid .tr-card:nth-child(n+4):hover { transform: translateX(-9%) translateY(-4px); }
+
+.tr-stats {
+  display: flex; gap: 32px;
+  border-left: 2px solid rgba(255, 255, 255, .85); border-bottom: 2px solid rgba(255, 255, 255, .85);
+  border-bottom-left-radius: 16px; padding: 4px 0 20px 22px;
+}
+.tr-num { font-size: 38px; font-weight: 700; line-height: 1; color: #e31b23; }
+.tr-num-label { margin-top: 6px; font-size: 15px; font-weight: 500; color: #fff; }
+
+/* ================= GROUP OF COMPANIES ================= */
+.gp-section { background: linear-gradient(180deg, #eef1f7 0%, #e8ecf4 100%); }
+.gp-label { font-size: 20px; font-weight: 700; line-height: 1.09; color: #e31b23; text-transform: uppercase; }
+.gp-title { font-size: 28px; font-weight: 700; line-height: 1.13; color: #13285a; letter-spacing: -0.01em; }
+.gp-text { font-size: 15px; font-weight: 500; line-height: 1.45; color: #2b3550; }
+.gp-visual { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 590 / 399; }
+@media (min-width: 1024px) { .gp-visual { margin: 0 0 0 auto; } }
+.gp-visual > img.gp-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 10%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 10%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+.gp-emblem {
+  position: absolute; left: 39%; top: 51.4%; width: 34%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; gap: 5%;
+  background: radial-gradient(circle, #ffffff 0%, #f8fafd 62%, rgba(243, 246, 251, .96) 80%, rgba(236, 241, 248, 0) 100%);
+}
+.gp-emblem img { width: 30%; height: auto; filter: drop-shadow(0 6px 10px rgba(19, 40, 90, .28)); }
+.gp-emblem span { font-size: 15px; font-weight: 700; line-height: 1.12; color: #13285a; }
+.gp-card {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  background: #fff;
+  border-radius: 10px; transform: skewX(-8.6deg);
+  box-shadow: 0 16px 30px -14px rgba(19, 40, 90, .45), 0 0 0 1px rgba(255, 255, 255, .9) inset;
+  transition: transform .35s ease;
+}
+.gp-card::after {
+  content: ""; position: absolute; left: -1px; bottom: 10%; width: 4px; height: 24%;
+  background: #e31b23; border-radius: 2px;
+}
+.gp-card:hover { transform: skewX(-8.6deg) translateY(-4px); }
+.gp-card > * { transform: skewX(8.6deg); }
+.gp-card img { max-width: 72%; max-height: 62%; object-fit: contain; }
+.gp-logo-stack { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.gp-logo-stack img { width: 60%; max-width: none; max-height: none; }
+.gp-logo-stack span { margin-top: 2%; font-size: clamp(6px, .48vw, 7.5px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #3a3a3a; }
+.gp-card .gp-name { font-size: 15px; font-weight: 700; color: #13285a; letter-spacing: .01em; }
+
+/* Desktop: scale with viewport like the reference, capped at a 1440px layout */
+@media (min-width: 1024px) {
+  .sec-line { width: clamp(28px, 3.4vw, 48px); height: 3px; }
+  .mf-label { font-size: clamp(14px, 1.75vw, 25px); }
+  .mf-title { font-size: clamp(32px, 4.13vw, 58px); }
+  .mf-sub { font-size: clamp(13px, 1.18vw, 17px); }
+  .mf-btn { height: clamp(36px, 2.95vw, 42px); font-size: clamp(12px, 1vw, 14.5px); padding: 0 clamp(12px, 1.5vw, 21px); }
+  .mf-features { grid-template-columns: repeat(5, 1fr); }
+  .mf-feature + .mf-feature { border-left: 1px solid #d5dbe5; }
+  .mf-feature svg { width: clamp(30px, 3.1vw, 46px); height: clamp(30px, 3.1vw, 46px); }
+  .mf-feature span { margin-top: clamp(8px, .9vw, 14px); font-size: clamp(13px, 1.35vw, 20px); font-weight: 600; line-height: 1.3; }
+  .mf-feature + .mf-feature { border-left-color: #cfd6e2; }
+
+  .tr-title { font-size: clamp(20px, 2.2vw, 36px); }
+  .tr-sub { font-size: clamp(12px, 1.2vw, 17px); }
+  .tr-grid { gap: clamp(6px, .8vw, 11px); }
+  .tr-card { border-radius: clamp(8px, 1.2vw, 17px); }
+  .tr-stats { flex-direction: column; gap: clamp(10px, 1.3vw, 18px); padding: clamp(4px, .6vw, 8px) 0 clamp(14px, 2vw, 28px) clamp(16px, 2.95vw, 42px); }
+  .tr-num { font-size: clamp(30px, 3.5vw, 50px); }
+  .tr-num-label { margin-top: clamp(4px, .5vw, 8px); font-size: clamp(12px, 1.15vw, 16.5px); }
+
+  .gp-label { font-size: clamp(16px, 1.8vw, 26px); }
+  .gp-title { font-size: clamp(22px, 2.5vw, 36px); }
+  .gp-text { font-size: clamp(12px, 1.15vw, 17px); line-height: 1.45; }
+  .gp-btn { height: clamp(36px, 3vw, 44px); font-size: clamp(13px, 1.05vw, 15px); padding: 0 clamp(14px, 1.5vw, 22px); }
+  .gp-card { border-radius: clamp(8px, 1vw, 14px); }
+  .gp-card .gp-name { font-size: clamp(12px, 1.15vw, 17px); }
+  .gp-emblem span { font-size: clamp(9px, .92vw, 13px); }
+}
+@media (min-width: 1280px) {
+  .tr-title { font-size: clamp(30px, 2.53vw, 36px); }
+}
+
+/* ================= CSR ================= */
+.csr-section {
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgba(214, 224, 242, .55) 0%, rgba(214, 224, 242, 0) 70%),
+    linear-gradient(180deg, #f5f7fb 0%, #eef2f8 100%);
+}
+.csr-section::before {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 28%;
+  background: url("images/about-factory.webp") center / cover no-repeat;
+  filter: grayscale(1); opacity: .1;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+  mask-image: linear-gradient(90deg, transparent, #000 60%);
+  pointer-events: none;
+}
+.csr-label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #3d4763; }
+.csr-title { font-size: 32px; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; color: #13285a; }
+.csr-text { font-size: 15px; font-weight: 500; line-height: 1.5; color: #2b3550; }
+.csr-btn { border-radius: 10px; }
+.csr-visual { display: block; width: 100%; height: auto; overflow: visible; }
+.csr-img { transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+
+.csr-focus-label { display: inline-flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 600; color: #e31b23; }
+.csr-focus-label::before, .csr-focus-label::after { content: ""; width: 34px; height: 3px; border-radius: 2px; background: #e31b23; }
+.csr-focus-title { font-size: 26px; font-weight: 700; line-height: 1.2; color: #13285a; }
+.csr-focus-text { font-size: 15px; font-weight: 500; line-height: 1.45; color: #2b3550; }
+
+.csr-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .csr-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .csr-cards { grid-template-columns: repeat(4, 1fr); } }
+.csr-card {
+  display: flex; align-items: center; gap: 16px;
+  padding: 20px 18px; border-radius: 14px; background: #fff;
+  box-shadow: 0 14px 34px -20px rgba(19, 40, 90, .35), 0 0 0 1px rgba(19, 40, 90, .04);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.csr-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -20px rgba(19, 40, 90, .45), 0 0 0 1px rgba(19, 40, 90, .05); }
+.csr-icon {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 64px; height: 64px; border-radius: 50%; background: #13285a; color: #fff;
+  transition: background .35s ease;
+}
+.csr-card:hover .csr-icon { background: #e31b23; }
+.csr-icon svg { width: 46%; height: 46%; }
+.csr-card-body { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding-left: 16px; border-left: 2px solid #13285a; }
+.csr-card h4 { font-size: 18px; font-weight: 700; line-height: 1.15; color: #13285a; }
+.csr-card h4::after { content: ""; display: block; width: 28px; height: 3px; margin: 8px 0; border-radius: 2px; background: #e31b23; }
+.csr-card p { font-size: 13.5px; font-weight: 500; line-height: 1.35; color: #2b3550; }
+
+@media (min-width: 1024px) {
+  .csr-label { font-size: clamp(11px, .95vw, 16px); }
+  .csr-title { font-size: clamp(26px, 2.85vw, 48px); }
+  .csr-text { font-size: clamp(13px, 1.16vw, 19.5px); line-height: 1.5; }
+  .csr-btn { height: clamp(42px, 3.05vw, 52px); font-size: clamp(14px, 1.07vw, 18px); padding: 0 clamp(18px, 1.6vw, 28px); gap: clamp(12px, 1.1vw, 18px); }
+  .csr-btn svg { width: clamp(18px, 1.5vw, 26px); height: clamp(18px, 1.5vw, 26px); }
+  .csr-focus-label { font-size: clamp(16px, 1.55vw, 26px); gap: clamp(12px, 1.2vw, 20px); }
+  .csr-focus-label::before, .csr-focus-label::after { width: clamp(28px, 2.6vw, 44px); }
+  .csr-focus-title { font-size: clamp(24px, 2.4vw, 40px); }
+  .csr-focus-text { font-size: clamp(14px, 1.3vw, 22px); }
+  .csr-cards { gap: clamp(12px, 1.2vw, 20px); }
+  .csr-card { gap: clamp(10px, 1vw, 16px); padding: clamp(14px, 1.3vw, 22px) clamp(12px, 1.2vw, 20px); }
+  .csr-icon { width: clamp(52px, 5.2vw, 88px); height: clamp(52px, 5.2vw, 88px); }
+  .csr-card-body { padding-left: clamp(10px, 1vw, 16px); }
+  .csr-card h4 { font-size: clamp(14px, 1.36vw, 23px); }
+  .csr-card h4::after { width: clamp(22px, 1.9vw, 32px); margin: clamp(6px, .6vw, 10px) 0; }
+  .csr-card p { font-size: clamp(11px, .92vw, 15.5px); letter-spacing: -0.01em; }
+}
+
+/* ================= FOOTER ================= */
+.site-footer { background: #0d2254; color: #fff; }
+.ft-logo { display: flex; align-items: center; gap: 14px; }
+.ft-logo .ft-emblem { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 8px 20px rgba(0, 0, 0, .35); }
+.ft-logo .ft-name { width: 190px; height: auto; }
+.ft-cert { font-size: 14px; font-weight: 500; line-height: 1.35; color: rgba(255, 255, 255, .95); }
+.ft-social { display: flex; gap: 12px; }
+.ft-social a {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .9); color: #fff;
+  transition: background .3s ease, border-color .3s ease, transform .3s ease;
+}
+.ft-social a:hover { background: #e31b23; border-color: #e31b23; transform: translateY(-3px); }
+.ft-social svg { width: 46%; height: 46%; }
+.ft-col-title { font-size: 18px; font-weight: 700; color: #fff; }
+.ft-links { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.ft-links a { font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, .92); transition: color .25s ease, padding .25s ease; }
+.ft-links a:hover { color: #fff; padding-left: 4px; text-decoration: underline; text-decoration-color: #e31b23; text-underline-offset: 4px; }
+.ft-contact { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ft-contact a, .ft-contact div { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .92); }
+.ft-contact a:hover { color: #fff; }
+.ft-contact .ft-ic {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .9);
+  transition: background .3s ease, border-color .3s ease;
+}
+.ft-contact a:hover .ft-ic { background: #e31b23; border-color: #e31b23; }
+.ft-ic svg { width: 50%; height: 50%; }
+.ft-divider { border-color: rgba(255, 255, 255, .55); }
+.ft-bottom { font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, .92); }
+.ft-bottom nav a { transition: color .25s ease; }
+.ft-bottom nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: #e31b23; text-underline-offset: 4px; }
+.ft-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, .7); }
+
+@media (min-width: 1024px) {
+  .ft-col + .ft-col { border-left: 2px solid rgba(255, 255, 255, .75); }
+  .ft-logo { gap: clamp(10px, 1vw, 16px); }
+  .ft-logo .ft-emblem { width: clamp(56px, 5.2vw, 84px); height: clamp(56px, 5.2vw, 84px); }
+  .ft-logo .ft-name { width: clamp(150px, 13.5vw, 224px); }
+  .ft-cert { font-size: clamp(12px, 1.05vw, 17px); }
+  .ft-social { gap: clamp(10px, 1vw, 16px); }
+  .ft-social a { width: clamp(36px, 3.15vw, 52px); height: clamp(36px, 3.15vw, 52px); }
+  .ft-col-title { font-size: clamp(16px, 1.55vw, 25px); }
+  .ft-links { margin-top: clamp(12px, 1.3vw, 22px); gap: clamp(4px, .5vw, 8px); }
+  .ft-links a { font-size: clamp(13px, 1.2vw, 19.5px); }
+  .ft-contact { margin-top: clamp(12px, 1.3vw, 22px); gap: clamp(8px, .85vw, 14px); }
+  .ft-contact a, .ft-contact div { font-size: clamp(11.5px, 1vw, 16px); gap: clamp(10px, 1vw, 16px); }
+  .ft-contact .ft-ic { width: clamp(28px, 2.7vw, 44px); height: clamp(28px, 2.7vw, 44px); }
+  .ft-bottom { font-size: clamp(12px, 1vw, 16px); }
+}
+
+#about, #infrastructure, #clients, #csr { scroll-margin-top: 80px; }
+
+/* ===== Unified section headings (same size as the CSR heading) ===== */
+.about-title, #about .about-title, .mf-title, .tr-title, .gp-title, .csr-title { font-size: 32px; }
+@media (min-width: 1024px) {
+  .about-title, #about .about-title, .mf-title, .tr-title, .gp-title, .csr-title { font-size: clamp(26px, 2.85vw, 48px); }
+}
+
+/* ===== Unified section labels (same size as "Our Focus Areas") ===== */
+#about .ab-label, .mf-label, .gp-label, .csr-label { font-size: 18px; }
+@media (min-width: 1024px) {
+  #about .ab-label, .mf-label, .gp-label, .csr-label, .csr-focus-label { font-size: clamp(15px, 1.31vw, 22px); }
+}
+
+@media (max-width: 639px) {
+  .csr-label { font-size: 12.5px !important; letter-spacing: .04em; white-space: nowrap; }
+}
+
+/* ================= INFRASTRUCTURE ================= */
+.inf-section { background: #ffffff; }
+.inf-label { display: inline-flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; color: #e31b23; text-transform: uppercase; }
+.inf-label::before { content: ""; width: 38px; height: 3px; border-radius: 2px; background: #e31b23; }
+.inf-title { font-size: 32px; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; color: #13285a; }
+.inf-sub { font-size: 16px; font-weight: 500; line-height: 1.5; color: #2b3550; }
+.inf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 639px) {
+  .inf-grid .inf-body { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px 14px; }
+  .inf-grid .inf-body svg { width: 30px; height: 30px; }
+  .inf-grid .inf-body span { font-size: 14.5px; }
+  .inf-card { border-radius: 14px; }
+}
+@media (min-width: 640px) { .inf-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+@media (min-width: 1024px) { .inf-grid { grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.3vw, 22px); } }
+.inf-card {
+  position: relative; overflow: hidden; border-radius: 16px; background: #fff;
+  box-shadow: 0 20px 40px -26px rgba(19, 40, 90, .55), 0 0 0 1px rgba(19, 40, 90, .05);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.inf-card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -26px rgba(19, 40, 90, .6), 0 0 0 1px rgba(19, 40, 90, .06); }
+.inf-img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+.inf-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+.inf-card:hover .inf-img img { transform: scale(1.08); }
+.inf-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #e31b23; transform: scaleX(0); transform-origin: left; transition: transform .5s ease; }
+.inf-card:hover .inf-img::after { transform: scaleX(1); }
+.inf-body { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
+.inf-body svg { width: 40px; height: 40px; flex-shrink: 0; color: #e31b23; transition: transform .4s ease; }
+.inf-card:hover .inf-body svg { transform: rotate(-8deg) scale(1.08); }
+.inf-body span { font-size: 17px; font-weight: 700; line-height: 1.25; color: #13285a; }
+@media (min-width: 1024px) {
+  .inf-card { transform: skewX(-7deg); }
+  .inf-card:hover { transform: skewX(-7deg) translateY(-6px); }
+  .inf-img { margin: 0 -9%; }
+  .inf-img img { transform: skewX(7deg) scale(1.02); }
+  .inf-card:hover .inf-img img { transform: skewX(7deg) scale(1.1); }
+  .inf-body > * { transform: skewX(7deg); }
+  .inf-body { padding: clamp(14px, 1.3vw, 22px) clamp(16px, 1.5vw, 26px) clamp(14px, 1.3vw, 22px) clamp(22px, 2vw, 34px); gap: clamp(12px, 1.1vw, 18px); }
+  .inf-body svg { width: clamp(36px, 3vw, 50px); height: clamp(36px, 3vw, 50px); }
+  .inf-card:hover .inf-body svg { transform: skewX(7deg) rotate(-8deg) scale(1.08); }
+  .inf-body span { font-size: clamp(15px, 1.3vw, 21px); }
+  .inf-label { font-size: clamp(15px, 1.31vw, 22px); }
+  .inf-label::before { width: clamp(28px, 2.6vw, 44px); }
+  .inf-title { font-size: clamp(26px, 2.85vw, 48px); }
+  .inf-sub { font-size: clamp(15px, 1.3vw, 22px); }
+}
+
+/* ================= GROUP OF COMPANIES (v3) ================= */
+.grp-section {
+  background:
+    radial-gradient(34% 62% at 50% 56%, rgba(64, 104, 186, .42) 0%, rgba(64, 104, 186, 0) 72%),
+    radial-gradient(120% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(4, 10, 28, .55) 100%),
+    linear-gradient(180deg, #0a1a40 0%, #0d2254 55%, #0a1a40 100%);
+  color: #fff;
+}
+.grp-section::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    rgba(255, 255, 255, .045) 0 2px, transparent 2px 15px,
+    rgba(255, 255, 255, .02) 15px 18px, transparent 18px 31px);
+  -webkit-mask-image: radial-gradient(55% 85% at 50% 45%, #000 0%, rgba(0, 0, 0, .35) 60%, transparent 100%);
+  mask-image: radial-gradient(55% 85% at 50% 45%, #000 0%, rgba(0, 0, 0, .35) 60%, transparent 100%);
+  filter: blur(.6px);
+}
+.grp-title { display: inline-flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 800; line-height: 1.15; text-transform: uppercase; color: #fff; }
+.grp-title::before, .grp-title::after { content: ""; width: 34px; height: 3px; border-radius: 2px; background: #e31b23; flex-shrink: 0; }
+.grp-sub { font-size: 14.5px; font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, .86); }
+
+/* ---- stage (mobile first: stacked) ---- */
+.grp-stage { position: relative; display: flex; flex-direction: column; gap: 16px; }
+.grp-lines { display: none; }
+.grp-core { order: -1; position: relative; width: 240px; aspect-ratio: 1; margin: 0 auto 8px; }
+.grp-core::before {
+  content: ""; position: absolute; inset: -14px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .25);
+  border-top-color: #e31b23; border-right-color: rgba(227, 27, 35, .6);
+  filter: drop-shadow(0 0 5px rgba(227, 27, 35, .7));
+}
+.grp-disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(circle at 50% 32%, #ffffff 0%, #f6f7fa 55%, #e3e8f0 100%);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, .06), 0 0 40px 6px rgba(120, 160, 230, .25), 0 26px 50px -18px rgba(0, 0, 0, .7), inset 0 -10px 22px rgba(19, 40, 90, .14);
+}
+.grp-disc img { width: 36%; height: auto; filter: drop-shadow(0 4px 6px rgba(13, 34, 84, .28)); }
+.grp-disc span { margin-top: 8px; font-size: 21px; font-weight: 700; line-height: 1.12; color: #13285a; }
+
+.grp-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 18px 20px 16px; border-radius: 18px; text-align: center;
+  background: linear-gradient(170deg, #ffffff 0%, #f4f6fa 55%, #e7ebf2 100%);
+  box-shadow: 0 20px 38px -20px rgba(0, 0, 0, .75), inset 0 1px 0 #fff, inset 0 -2px 6px rgba(19, 40, 90, .08);
+  transition: box-shadow .4s ease, filter .4s ease;
+}
+.grp-card:hover { box-shadow: 0 26px 46px -20px rgba(0, 0, 0, .85), 0 0 0 2px rgba(227, 27, 35, .35), inset 0 1px 0 #fff; }
+.grp-logo { display: flex; align-items: center; justify-content: center; height: 60px; width: 100%; }
+.grp-logo img { max-height: 100%; max-width: 74%; object-fit: contain; }
+.grp-logo .name { font-size: 30px; font-weight: 800; letter-spacing: .005em; color: #13285a; }
+.grp-logo .rad { display: flex; flex-direction: column; align-items: center; }
+.grp-logo .rad img { width: 132px; max-width: 100%; }
+.grp-logo .rad small { margin-top: 2px; font-size: 8.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #333; }
+.grp-rule { width: 32px; height: 3px; margin: 12px auto 10px; border-radius: 2px; background: #e31b23; }
+.grp-meta { display: flex; align-items: center; justify-content: center; gap: 14px; width: 86%; padding-top: 10px; border-top: 1px solid #d9dfe8; }
+.grp-meta svg { width: 26px; height: 26px; color: #13285a; flex-shrink: 0; }
+.grp-meta i { width: 1px; height: 26px; background: #c3cad7; }
+.grp-meta span { font-size: 14px; font-weight: 600; line-height: 1.2; color: #13285a; text-align: left; }
+
+@media (max-width: 1023px) {
+  .grp-stage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grp-core { grid-column: 1 / -1; width: 168px; margin-bottom: 8px; }
+  .grp-disc span { font-size: 15.5px; }
+}
+@media (max-width: 639px) {
+  .grp-title { font-size: 18px; gap: 10px; }
+  .grp-title::before, .grp-title::after { width: 22px; }
+  .grp-card { padding: 11px 10px 10px; border-radius: 14px; }
+  .grp-logo { height: 38px; }
+  .grp-logo img { max-width: 92%; }
+  .grp-logo .name { font-size: 21px; }
+  .grp-logo .rad img { width: 104px; }
+  .grp-logo .rad small { font-size: 7px; }
+  .grp-rule { width: 24px; margin: 9px auto 8px; }
+  .grp-meta { width: 100%; gap: 8px; padding-top: 8px; }
+  .grp-meta svg { width: 18px; height: 18px; }
+  .grp-meta i { height: 18px; }
+  .grp-meta span { font-size: 11.5px; }
+}
+
+/* ---- desktop: exact reference geometry (stage = 1488 x 395 reference units) ---- */
+@media (min-width: 1024px) {
+  .grp-title { font-size: clamp(24px, 2.3vw, 36px); gap: clamp(16px, 1.5vw, 24px); }
+  .grp-title::before, .grp-title::after { width: clamp(44px, 5.6vw, 86px); }
+  .grp-sub { font-size: clamp(14px, 1.12vw, 17.5px); }
+
+  .grp-stage { display: block; container-type: inline-size; aspect-ratio: 1488 / 320; }
+  .grp-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .grp-core { position: absolute; left: 50%; top: 50%; width: 14.9%; margin: 0; transform: translate(-50%, -50%); z-index: 2; }
+  .grp-core::before { display: none; }
+  .grp-disc img { width: 35%; }
+  .grp-disc span { margin-top: .5cqw; font-size: 1.6cqw; }
+
+  .grp-card {
+    position: absolute; width: 20.5%; height: 40%; padding: 0;
+    border-radius: 1.5cqw; transform: skewX(-20deg); z-index: 1;
+  }
+  .grp-card > * { transform: skewX(20deg); }
+  .grp-card:hover { filter: brightness(1.02); }
+  .grp-card.lt { left: 11.02%; top: 3.75%; }
+  .grp-card.lb { left: 13.98%; top: 56.25%; }
+  .grp-card.rt { left: 68.48%; top: 3.75%; }
+  .grp-card.rb { left: 68.48%; top: 56.25%; }
+
+  .grp-logo { height: 3.3cqw; }
+  .grp-logo img { max-width: 70%; }
+  .grp-logo .name { font-size: 1.85cqw; }
+  .grp-logo .rad img { width: 7.4cqw; }
+  .grp-logo .rad small { font-size: .5cqw; }
+  .grp-rule { width: 2cqw; height: max(3px, .18cqw); margin: .55cqw auto .45cqw; }
+  .grp-meta { width: 80%; gap: .8cqw; padding-top: .45cqw; }
+  .grp-meta svg { width: 1.45cqw; height: 1.45cqw; }
+  .grp-meta i { height: 1.45cqw; }
+  .grp-meta span { font-size: 1.02cqw; }
+
+  .grp-arcs { transform-box: view-box; transform-origin: 744px 160px; animation: grpSpin 16s linear infinite; }
+  .grp-dot { animation: grpPulse 2.4s ease-in-out infinite; }
+  .grp-dot:nth-of-type(2n) { animation-delay: 1.2s; }
+}
+@keyframes grpSpin { to { transform: rotate(360deg); } }
+@keyframes grpPulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .grp-arcs, .grp-dot { animation: none; } }
+
+/* ================= AWARDS & CERTIFICATIONS ================= */
+.cert-section { background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f4f6fa 55%, #eceff5 100%); color: #13285a; isolation: isolate; }
+.cert-section .cert-lines { position: absolute; top: 0; right: 0; width: min(46%, 640px); height: 70%; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(19, 40, 90, .055) 0 1px, transparent 1px 13px);
+  -webkit-mask-image: radial-gradient(110% 100% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(110% 100% at 100% 0%, #000 0%, transparent 70%); }
+.cert-section .cert-waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 42%; z-index: -1; pointer-events: none; }
+.cert-ribbon { position: absolute; z-index: 0; pointer-events: none; width: clamp(130px, 17vw, 260px); height: auto; }
+.cert-ribbon.tl { top: 0; left: 0; }
+.cert-ribbon.br { right: 0; bottom: 0; transform: rotate(180deg); }
+
+.cert-eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #13285a; }
+.cert-eyebrow::before, .cert-eyebrow::after { content: ""; width: 30px; height: 2px; background: #e31b23; flex-shrink: 0; }
+.cert-title { margin-top: 6px; font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #13285a; }
+.cert-title em { font-style: normal; color: #e31b23; }
+
+/* Carousel stage */
+.cert-carousel { position: relative; margin: 14px auto 0; max-width: 1080px; outline: none; }
+.cert-stage { position: relative; height: 350px; perspective: 1400px; perspective-origin: 50% 40%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cert-glow { position: absolute; left: 50%; bottom: 36px; width: 340px; height: 340px; transform: translateX(-50%); border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 196, 120, .38), rgba(255, 214, 160, .16) 55%, transparent 100%); }
+.cert-glow::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border-top: 2px solid rgba(255, 186, 102, .35); filter: blur(1.5px); }
+.cert-podium { position: absolute; left: 50%; bottom: 8px; width: 330px; height: 58px; transform: translateX(-50%); z-index: 1; pointer-events: none; }
+.cert-podium::before { content: ""; position: absolute; inset: 0 0 14px; border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #eef1f6 60%, #dfe4ec 100%);
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(255, 255, 255, .7); }
+.cert-podium::after { content: ""; position: absolute; left: 2%; right: 2%; top: 16px; bottom: 0; border-radius: 50%; z-index: -1;
+  background: linear-gradient(180deg, #f3f5f9, #e4e8ef);
+  box-shadow: 0 6px 0 -2px rgba(255, 166, 77, .75), 0 10px 22px rgba(255, 150, 50, .45), 0 22px 40px rgba(13, 34, 84, .12); }
+
+.cert-track { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 2; }
+.cert-item { position: absolute; left: 50%; bottom: 34px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.22, .8, .25, 1), opacity .6s ease, filter .6s ease; will-change: transform; }
+.cert-item:focus-visible { outline: 3px solid #e31b23; outline-offset: 6px; border-radius: 4px; }
+.cert-frame { display: block; padding: 7px; background: linear-gradient(145deg, #2a2a2e 0%, #0b0b0d 45%, #1d1d21 100%); border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 34px -10px rgba(10, 20, 45, .45), 0 4px 10px rgba(10, 20, 45, .18);
+  -webkit-box-reflect: below 6px linear-gradient(transparent 72%, rgba(255, 255, 255, .22)); }
+.cert-frame img { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.cert-item.is-portrait .cert-frame { height: 296px; aspect-ratio: 202 / 300; }
+.cert-item.is-landscape .cert-frame { height: 222px; aspect-ratio: 300 / 212; }
+.cert-item.is-active { cursor: default; }
+
+/* Arrows */
+.cert-arrow { position: absolute; top: 46%; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transform: translateY(-50%);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+.cert-arrow svg { width: 20px; height: 20px; }
+.cert-arrow:hover { transform: translateY(-50%) scale(1.07); }
+.cert-arrow:focus-visible { outline: 3px solid #13285a; outline-offset: 3px; }
+.cert-prev { left: 0; background: #fff; color: #13285a; box-shadow: 0 6px 18px rgba(13, 34, 84, .16), 0 0 0 1px rgba(13, 34, 84, .05); }
+.cert-next { right: 0; background: #e31b23; color: #fff; box-shadow: 0 8px 20px rgba(227, 27, 35, .38); }
+.cert-next:hover { background: #c3141b; }
+@media (max-width: 639.98px) { .cert-arrow { display: none; } }
+
+/* Dots */
+.cert-dots { position: relative; z-index: 3; display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.cert-dot { width: 11px; height: 11px; border-radius: 50%; background: #9aa1ae; opacity: .7; transition: background .3s ease, opacity .3s ease, transform .3s ease; }
+.cert-dot:hover { opacity: 1; }
+.cert-dot.is-active { background: #e31b23; opacity: 1; transform: scale(1.12); }
+.cert-dot:focus-visible { outline: 2px solid #13285a; outline-offset: 3px; }
+
+@media (min-width: 640px) {
+  .cert-title { font-size: 38px; }
+  .cert-eyebrow { font-size: 15px; }
+  .cert-stage { height: 400px; }
+  .cert-item.is-portrait .cert-frame { height: 340px; }
+  .cert-item.is-landscape .cert-frame { height: 256px; }
+  .cert-arrow { width: 50px; height: 50px; }
+}
+@media (min-width: 1024px) {
+  .cert-eyebrow { font-size: clamp(16px, 1.35vw, 22px); gap: 20px; }
+  .cert-eyebrow::before, .cert-eyebrow::after { width: clamp(40px, 3.8vw, 62px); }
+  .cert-title { font-size: clamp(38px, 3.4vw, 54px); }
+  .cert-carousel { margin-top: clamp(14px, 1.4vw, 24px); }
+  .cert-stage { height: clamp(420px, 32vw, 520px); }
+  .cert-item.is-portrait .cert-frame { height: clamp(330px, 24vw, 390px); }
+  .cert-item.is-landscape .cert-frame { height: clamp(246px, 18vw, 290px); }
+  .cert-glow { width: clamp(420px, 34vw, 540px); height: clamp(420px, 34vw, 540px); }
+  .cert-podium { width: clamp(440px, 37vw, 580px); height: 66px; bottom: 4px; }
+  .cert-podium::after { top: 20px; }
+  .cert-item { bottom: 40px; }
+  .cert-arrow { width: 56px; height: 56px; }
+  .cert-arrow svg { width: 24px; height: 24px; }
+  .cert-dots { margin-top: clamp(14px, 1.2vw, 20px); gap: 14px; }
+  .cert-dot { width: 14px; height: 14px; }
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.reveal.reveal-left { transform: translateX(-40px); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.has-dd.dd-right .dd-panel { left: auto; right: -18px; }
+/* ===== Mobile menu: drop-down panel under the header (instead of side drawer) ===== */
+@media (max-width: 1023px) {
+  #mobileMenu.mobile-menu {
+    top: 68px; left: 0; right: 0; width: auto; max-width: none; height: auto;
+    max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px); overflow-y: auto;
+    border-top: 1px solid #eef1f5; border-radius: 0 0 18px 18px;
+    box-shadow: 0 24px 40px -18px rgba(13, 34, 84, .35);
+    transform: translateY(-14px); opacity: 0; visibility: hidden;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s ease, visibility .35s;
+  }
+  #mobileMenu.mobile-menu.is-open { transform: none; opacity: 1; visibility: visible; box-shadow: 0 24px 40px -18px rgba(13, 34, 84, .35); }
+  #mobileMenu > div { height: auto; padding: 6px 20px 14px; }
+  #mobileMenu .m-link { padding: 13px 0; font-size: 15.5px; }
+  #mobileMenu .m-link:hover { padding-left: 4px; }
+  #mobileMenu .m-sub a { padding: 10px 0 10px 14px; font-size: 13px; }
+  #mobileMenu li { transform: translateY(-6px); }
+  #mobileMenu.is-open li { transform: none; }
+  #mobileMenu li:last-child > .m-link, #mobileMenu li:last-child .m-row { border-bottom: 0; }
+  #mobileOverlay { top: 68px; background: rgba(8, 20, 40, .35); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+  </style>
+</head>
+<body class="font-sans antialiased text-ink bg-white">
+
+  <!-- ================= HEADER ================= -->
+  <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50 bg-white">
+    <div class="mx-auto flex h-[68px] lg:h-[80px] max-w-site items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12">
+      <!-- Logo -->
+      <a href="/" class="shrink-0" aria-label="Victora Industries home">
+        <img src="images/vclogo.png" alt="Victora Industries Pvt. Ltd. – An IATF 16949, ISO 9001, ISO 45001 Certified Company"
+             class="h-[42px] sm:h-[46px] lg:h-[62px] xl:h-[68px] w-auto" />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:block" aria-label="Main navigation">
+        <ul class="flex items-center gap-6 xl:gap-[30px]">
+          <li><a href="/" class="nav-link is-active" aria-current="page">Home</a></li>
+          <li class="has-dd">
+            <a href="overview.html" class="nav-link" aria-haspopup="true">Company<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="overview.html" role="menuitem">Overview</a>
+              <a href="milestones.html" role="menuitem">Key Milestones</a>
+              <a href="manufacturing-plants.html" role="menuitem">Manufacturing Plants</a>
+              <a href="future-plans.html" role="menuitem">Future Plans</a>
+            </div>
+          </li>
+          <li class="has-dd">
+            <a href="#" class="nav-link" aria-haspopup="true">Infrastructure<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="press-shop.html" role="menuitem">Press Shop</a>
+              <a href="weld-shop.html" role="menuitem">Weld Shop</a>
+              <a href="flexible-mfg.html" role="menuitem">Flexible Mfg.</a>
+              <a href="tool-design.html" role="menuitem">Tool Design</a>
+              <a href="tool-room.html" role="menuitem">Tool Room</a>
+              <a href="elevator-mfg.html" role="menuitem">Elevator Mfg.</a>
+            </div>
+          </li>
+          <li><a href="customers.html" class="nav-link">Customers</a></li>
+          <li><a href="csr.html" class="nav-link">CSR</a></li>
+          <li><a href="careers.html" class="nav-link">Careers</a></li>
+          <li class="has-dd dd-right">
+            <a href="contact.html" class="nav-link" aria-haspopup="true">Contact Us<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="locations.html" role="menuitem">Locations</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Spacer to balance layout on xl like reference -->
+      <div class="hidden 2xl:block w-[220px]"></div>
+
+      <!-- Mobile toggle -->
+      <button id="menuBtn" class="lg:hidden relative h-11 w-11 rounded-full border border-slate-200 flex items-center justify-center"
+              aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="burger"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="mobileOverlay" class="mobile-overlay fixed inset-0 z-40 bg-navy-900/60 backdrop-blur-sm lg:hidden"></div>
+  <aside id="mobileMenu" class="mobile-menu fixed right-0 top-0 z-[45] h-full w-[84%] max-w-[360px] bg-white lg:hidden" aria-hidden="true">
+    <div class="flex h-full flex-col pt-[88px] pb-8 px-7">
+      <ul class="space-y-1">
+        <li><a href="index.html" class="m-link is-active" aria-current="page">Home</a></li>
+        <li class="m-has-sub">
+          <div class="m-row">
+            <a href="overview.html" class="m-link">Company</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Company pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="overview.html">Overview</a>
+            <a href="milestones.html">Key Milestones</a>
+            <a href="manufacturing-plants.html">Manufacturing Plants</a>
+            <a href="future-plans.html">Future Plans</a>
+          </div>
+        </li>
+        <li class="m-has-sub">
+          <div class="m-row">
+            <a href="#" class="m-link">Infrastructure</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Infrastructure pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="press-shop.html">Press Shop</a>
+            <a href="weld-shop.html">Weld Shop</a>
+            <a href="flexible-mfg.html">Flexible Mfg.</a>
+            <a href="tool-design.html">Tool Design</a>
+            <a href="tool-room.html">Tool Room</a>
+            <a href="elevator-mfg.html">Elevator Mfg.</a>
+          </div>
+        </li>
+        <li><a href="customers.html" class="m-link">Customers</a></li>
+        <li><a href="csr.html" class="m-link">CSR</a></li>
+        <li><a href="careers.html" class="m-link">Careers</a></li>
+        <li class="m-has-sub">
+          <div class="m-row">
+            <a href="contact.html" class="m-link">Contact Us</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Contact pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="locations.html">Locations</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero relative overflow-hidden bg-navy pt-[68px] lg:pt-[80px]">
+    <div class="relative flex flex-col lg:flex-row lg:min-h-[calc(100svh-80px)]">
+
+      <!-- Video side -->
+      <div class="hero-media order-1 lg:order-2 relative w-full lg:w-[53%] xl:w-[57%] 2xl:w-[60%] h-[46vh] min-h-[280px] sm:h-[52vh] lg:h-auto lg:min-h-[620px]">
+        <!-- Replace src with your own video -->
+        <video id="heroVideo" class="absolute inset-0 h-full w-full object-cover"
+               autoplay muted loop playsinline preload="auto">
+          <source src="videos/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent lg:hidden"></div>
+        <div class="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black/20 to-transparent"></div>
+
+        <!-- Watch video -->
+        <button id="watchBtn" class="watch-btn group absolute right-4 bottom-4 sm:right-6 sm:bottom-6 lg:right-10 lg:bottom-10 flex items-center"
+                aria-label="Watch our video">
+          <span class="play-ring relative z-10 flex h-11 w-11 sm:h-12 sm:w-12 lg:h-[54px] lg:w-[54px] items-center justify-center rounded-full bg-white">
+            <svg class="ml-0.5 h-4 w-4 lg:h-5 lg:w-5 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+          </span>
+          <span class="-ml-5 rounded-r-full bg-black/45 backdrop-blur-md py-2.5 lg:py-3 pl-8 pr-4 lg:pr-5 text-[13px] lg:text-[14px] font-semibold text-white transition group-hover:bg-black/60">
+            Watch Our Video
+          </span>
+        </button>
+      </div>
+
+      <!-- Content panel -->
+      <div class="hero-panel order-2 lg:order-1 relative w-full lg:w-[47%] xl:w-[43%] 2xl:w-[40%] flex items-center">
+        <div class="relative z-10 w-full px-5 sm:px-10 lg:pl-[9%] lg:pr-[5%] xl:pl-[13%] 2xl:pl-[14%] py-12 sm:py-14 lg:py-12">
+
+          <div id="slides" class="relative">
+            <!-- Slide 1 -->
+            <div class="slide is-active" data-index="0">
+              <div class="flex items-center gap-4 lg:gap-[18px] mb-5 anim" style="--d:0ms">
+                <span class="h-[3px] w-[54px] bg-brand"></span>
+                <span class="text-[12px] sm:text-[13px] xl:text-[14px] font-medium tracking-[0.02em] uppercase text-white/90">Industrial Automation Solutions</span>
+              </div>
+              <h1 class="hero-title anim" style="--d:90ms">
+                Engineering Automation for a Stronger <span class="text-brand">Tomorrow</span>
+              </h1>
+              <p class="hero-text anim" style="--d:180ms">
+                We design and deliver innovative automation solutions that help industries achieve higher productivity, precision and efficiency.
+              </p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" data-index="1" aria-hidden="true">
+              <div class="flex items-center gap-4 lg:gap-[18px] mb-5 anim" style="--d:0ms">
+                <span class="h-[3px] w-[54px] bg-brand"></span>
+                <span class="text-[12px] sm:text-[13px] xl:text-[14px] font-medium tracking-[0.02em] uppercase text-white/90">Precision Manufacturing</span>
+              </div>
+              <h2 class="hero-title anim" style="--d:90ms">
+                Precision Built Into Every <span class="text-brand">Component</span>
+              </h2>
+              <p class="hero-text anim" style="--d:180ms">
+                Certified processes and advanced machinery deliver consistent quality for automotive and industrial leaders.
+              </p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" data-index="2" aria-hidden="true">
+              <div class="flex items-center gap-4 lg:gap-[18px] mb-5 anim" style="--d:0ms">
+                <span class="h-[3px] w-[54px] bg-brand"></span>
+                <span class="text-[12px] sm:text-[13px] xl:text-[14px] font-medium tracking-[0.02em] uppercase text-white/90">Smart Factory Systems</span>
+              </div>
+              <h2 class="hero-title anim" style="--d:90ms">
+                Smarter Systems for Faster <span class="text-brand">Growth</span>
+              </h2>
+              <p class="hero-text anim" style="--d:180ms">
+                From robotic cells to complete production lines, we build turnkey systems that scale with your business.
+              </p>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="mt-8 lg:mt-6 flex flex-col sm:flex-row gap-4 sm:gap-5">
+            <a href="#infrastructure" class="btn-primary">
+              Explore Our Solutions
+              <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#about" class="btn-outline">About Victora</a>
+          </div>
+
+          <!-- Slider controls -->
+          <div class="mt-10 lg:mt-9 flex items-center gap-6 sm:gap-7">
+            <button id="prevBtn" class="arrow-btn" aria-label="Previous slide">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="flex items-center gap-3 sm:gap-[14px]" id="dots">
+              <button class="dot is-active" data-go="0">01</button>
+              <span class="dash"></span>
+              <button class="dot" data-go="1">02</button>
+              <span class="dash"></span>
+              <button class="dot" data-go="2">03</button>
+            </div>
+            <button id="nextBtn" class="arrow-btn" aria-label="Next slide">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="about-section relative overflow-hidden py-11 lg:py-[clamp(32px,3vw,52px)]">
+
+    <div class="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-14">
+      <div class="grid items-center gap-12 lg:grid-cols-[1fr_1fr] xl:grid-cols-[1.1fr_1fr] lg:gap-10 xl:gap-[56px]">
+
+        <!-- Images -->
+        <div class="reveal reveal-left relative pl-[9.2%]">
+          <div class="about-media relative aspect-[1.368/1] w-full">
+            <!-- Building -->
+            <div class="absolute inset-x-0 top-0 h-[86.2%] overflow-hidden rounded-[14px] sm:rounded-[20px] shadow-[0_18px_40px_-26px_rgba(19,40,90,.45)]">
+              <img src="images/main-building.webp" width="1421" height="1107"
+                   alt="Victora Industries manufacturing plant"
+                   class="h-full w-full object-cover" loading="lazy" />
+            </div>
+
+            <!-- Production floor -->
+            <div class="absolute left-[21.8%] right-0 top-[48.7%] bottom-0 overflow-hidden rounded-[12px] sm:rounded-[16px] border-[3px] sm:border-[5px] border-white bg-white shadow-[0_20px_44px_-18px_rgba(19,40,90,.45)]">
+              <img src="images/fcrty.png" width="1300" height="604"
+                   alt="Victora Industries production floor"
+                   class="h-full w-full rounded-[9px] sm:rounded-[11px] object-cover" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Experience badge -->
+          <div class="exp-badge absolute left-0 top-[16.4%] flex xl:aspect-[1.23/1] w-[17.6%] min-w-[96px] py-3 xl:py-0 flex-col items-center justify-center rounded-[10px] sm:rounded-[12px] bg-brand text-center text-white">
+            <div class="text-[24px] sm:text-[34px] lg:text-[clamp(30px,2.4vw,42px)] font-bold leading-none">42+</div>
+            <div class="mt-1 sm:mt-2 text-[10px] sm:text-[14px] lg:text-[clamp(13px,1.05vw,18px)] font-medium leading-[1.25]">Years of<br />Experience</div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="reveal" style="--d:150ms">
+          <span class="ab-label text-[16px] sm:text-[20px] font-bold uppercase text-brand">About Us</span>
+          <h2 class="about-title mt-2">
+            Building Smarter<br class="hidden sm:block" />
+            Manufacturing <span class="text-brand">Solutions</span>
+          </h2>
+          <p class="ab-para mt-5 max-w-[560px] text-[15px] sm:text-[16px] font-medium leading-[1.45] tracking-[-0.01em] text-heading">
+            We are a leading manufacturer of industrial automation systems and special purpose machinery. With a strong focus on innovation, quality and customer satisfaction, we deliver reliable and efficient solutions for diverse industries.
+          </p>
+
+          <ul class="ab-list mt-9 space-y-2.5">
+            <li class="feature-item flex items-center gap-5 sm:gap-[34px]">
+              <span class="feature-icon">
+                <svg class="h-[38px] w-[38px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span class="ab-feature text-[15px] sm:text-[17px] font-medium text-heading">In-House Design &amp; Development</span>
+            </li>
+            <li class="feature-item flex items-center gap-5 sm:gap-[34px]">
+              <span class="feature-icon">
+                <svg class="h-[38px] w-[38px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="ab-feature text-[15px] sm:text-[17px] font-medium text-heading">Customized Automation Solutions</span>
+            </li>
+            <li class="feature-item flex items-center gap-5 sm:gap-[34px]">
+              <span class="feature-icon">
+                <svg class="h-[38px] w-[38px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5.5 10.5a6.5 6.5 0 0 1 13 0"/><path d="M4 10.5h16"/><path d="M10.5 4.2V7.5M13.5 4.2V7.5"/><path d="M8 10.5v1.5a4 4 0 0 0 8 0v-1.5"/><path d="M5 22a7 5.5 0 0 1 14 0"/></svg>
+              </span>
+              <span class="ab-feature text-[15px] sm:text-[17px] font-medium text-heading">Experienced Engineers &amp; Team</span>
+            </li>
+            <li class="feature-item flex items-center gap-5 sm:gap-[34px]">
+              <span class="feature-icon">
+                <svg class="h-[38px] w-[38px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="14" cy="12.5" r="7.5"/><path d="M14 8.5v4l2.6 1.6"/><path d="M1.8 9.5h3.4M1 12.5h3M1.8 15.5h3.4"/></svg>
+              </span>
+              <span class="ab-feature text-[15px] sm:text-[17px] font-medium text-heading">On-Time Delivery &amp; Support</span>
+            </li>
+          </ul>
+
+          <a href="overview.html" class="btn-navy ab-btn mt-8 w-full justify-center sm:w-auto">
+            Know More About Us
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- ================= INFRASTRUCTURE ================= -->
+  <section id="infrastructure" class="inf-section relative overflow-hidden py-11 lg:py-[clamp(32px,3vw,52px)]">
+    <div class="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[clamp(32px,4vw,72px)]">
+      <div class="reveal text-center">
+        <span class="inf-label">Our Infrastructure</span>
+        <h2 class="inf-title mt-2">World-Class Infrastructure</h2>
+        <p class="inf-sub mt-2">A state-of-the-art facility, skilled workforce and modern technology to deliver excellence.</p>
+      </div>
+
+      <!-- Replace the photos in images/infrastructure/ with your own -->
+      <div class="inf-grid reveal mt-8 lg:mt-[clamp(26px,2.4vw,40px)]" style="--d:120ms">
+        <article class="inf-card">
+          <div class="inf-img"><img src="images/main-building.webp" alt="Victora Industries manufacturing facility" loading="lazy" /></div>
+          <div class="inf-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg><span>Modern<br />Manufacturing<br />Facility</span></div>
+        </article>
+        <article class="inf-card">
+          <div class="inf-img"><img src="images/infrastructure/cncmachine.png" alt="Advanced CNC machining" loading="lazy" /></div>
+          <div class="inf-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Advanced<br />CNC Machining</span></div>
+        </article>
+        <article class="inf-card">
+          <div class="inf-img"><img src="images/infrastructure/infra-3.webp" alt="Fabrication unit" loading="lazy" /></div>
+          <div class="inf-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg><span>Fabrication<br />Unit</span></div>
+        </article>
+        <article class="inf-card">
+          <div class="inf-img"><img src="images/infrastructure/infra-4.webp" alt="Operation storage facility" loading="lazy" /></div>
+          <div class="inf-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12M6 14h12"/><rect x="6" y="10" width="12" height="12"/></svg><span>Operation<br />Storage Facility</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ================= OUR MANUFACTURING ================= -->
+
+
+ 
+
+  <!-- ================= TRUSTED BY ================= -->
+  <section id="clients" class="tr-section relative overflow-hidden py-11 lg:py-[clamp(32px,3vw,52px)]">
+    <div class="tr-building"></div>
+
+    <div class="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[clamp(24px,5.6vw,80px)]">
+      <div class="grid items-center gap-12 lg:grid-cols-[390fr_410fr_140fr] lg:gap-x-[1.6vw]">
+
+        <!-- Text -->
+        <div class="reveal">
+          <span class="sec-line"></span>
+          <h2 class="tr-title mt-4 lg:mt-[1.4vw] xl:mt-[min(1.4vw,20px)]">Trusted by<br />Leading Industries</h2>
+          <p class="tr-sub mt-4 lg:mt-[1.6vw] xl:mt-[min(1.6vw,22px)] max-w-[360px]">Powering operations for industry leaders across sectors.</p>
+        </div>
+
+        <!-- Client logos (replace the files in images/clients/ with your logos) -->
+        <div class="tr-logos reveal" style="--d:120ms">
+          <span class="tr-redline"></span>
+          <div class="tr-grid">
+            <div class="tr-card"><img src="images/clients/maruti-suzukilogo.jpg" alt="Maruti Suzuki" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/clients/honda.svg" alt="Honda" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/clients/tata.svg" alt="Tata" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/clients/john-deere.png" alt="John Deere" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/clients/bosch.svg" alt="Bosch" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/clients/indian-oil.svg" alt="Indian Oil" loading="lazy" /></div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="reveal" style="--d:220ms">
+          <div class="tr-stats">
+            <div>
+              <div class="tr-num">6+</div>
+              <div class="tr-num-label">Key Industries</div>
+            </div>
+            <div>
+              <div class="tr-num">50+</div>
+              <div class="tr-num-label">Valued Clients</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CSR ================= -->
+  <section id="csr" class="csr-section relative overflow-hidden py-11 lg:py-[clamp(32px,3vw,52px)]">
+    <div class="relative mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-[clamp(24px,2.6vw,44px)]">
+      <div class="grid items-center gap-10 lg:grid-cols-[46fr_54fr] lg:gap-x-0">
+
+        <!-- Text -->
+        <div class="reveal lg:pl-[clamp(0px,1.7vw,30px)]">
+          <div class="flex items-center gap-[clamp(10px,1vw,16px)]">
+            <span class="sec-line"></span>
+            <span class="csr-label">Corporate Social Responsibility</span>
+          </div>
+          <h2 class="csr-title mt-4 lg:mt-[1.1vw] xl:mt-[min(1.1vw,18px)]">Building a Better Tomorrow,<br /><span class="text-brand">Together</span></h2>
+          <p class="csr-text mt-4 lg:mt-[1.3vw] xl:mt-[min(1.3vw,22px)] max-w-[600px]">Through Victora L.I.F.E Foundation, we are committed to creating meaningful social impact by empowering communities and supporting a sustainable future.</p>
+          <a href="csr.html" class="btn-red csr-btn mt-7 lg:mt-[1.8vw] xl:mt-[min(1.8vw,30px)]">
+            Explore Our Initiatives
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M15 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <!-- Photos -->
+        <div class="reveal lg:-ml-[2%]" style="--d:120ms">
+            <svg class="csr-visual" viewBox="760 10 912 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Victora L.I.F.E Foundation community initiatives">
+              <defs>
+                <clipPath id="csrClipMain"><path d="M849.8,68.4 Q855.0,47.0 877.0,45.8 L1354.0,20.2 Q1376.0,19.0 1370.8,40.4 L1281.2,404.6 Q1276.0,426.0 1254.0,424.9 L791.0,402.1 Q769.0,401.0 774.2,379.6 Z"/></clipPath>
+                <clipPath id="csrClipHealth"><path d="M1367.3,95.8 Q1370.0,80.0 1386.0,79.0 L1644.0,62.0 Q1660.0,61.0 1657.4,76.8 L1633.6,220.2 Q1631.0,236.0 1615.0,236.6 L1358.0,245.4 Q1342.0,246.0 1344.7,230.2 Z"/></clipPath>
+                <clipPath id="csrClipEnv"><path d="M1319.0,275.7 Q1322.0,260.0 1338.0,259.7 L1602.0,254.3 Q1618.0,254.0 1615.6,269.8 L1593.4,413.2 Q1591.0,429.0 1575.0,428.3 L1308.0,416.7 Q1292.0,416.0 1295.0,400.3 Z"/></clipPath>
+                <filter id="csrShadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#13285a" flood-opacity=".22"/></filter>
+              </defs>
+              <g filter="url(#csrShadow)">
+                <path d="M849.8,68.4 Q855.0,47.0 877.0,45.8 L1354.0,20.2 Q1376.0,19.0 1370.8,40.4 L1281.2,404.6 Q1276.0,426.0 1254.0,424.9 L791.0,402.1 Q769.0,401.0 774.2,379.6 Z" fill="#fff"/><path d="M1367.3,95.8 Q1370.0,80.0 1386.0,79.0 L1644.0,62.0 Q1660.0,61.0 1657.4,76.8 L1633.6,220.2 Q1631.0,236.0 1615.0,236.6 L1358.0,245.4 Q1342.0,246.0 1344.7,230.2 Z" fill="#fff"/><path d="M1319.0,275.7 Q1322.0,260.0 1338.0,259.7 L1602.0,254.3 Q1618.0,254.0 1615.6,269.8 L1593.4,413.2 Q1591.0,429.0 1575.0,428.3 L1308.0,416.7 Q1292.0,416.0 1295.0,400.3 Z" fill="#fff"/>
+              </g>
+              <!-- Replace images/csr/*.jpg with your own photos -->
+              <image class="csr-img" href="images/csr/csr-main.jpg" x="766" y="16" width="614" height="414" preserveAspectRatio="xMidYMid slice" clip-path="url(#csrClipMain)"/>
+              <image class="csr-img" href="images/csr/csr-health.jpg" x="1338" y="58" width="326" height="191" preserveAspectRatio="xMidYMid slice" clip-path="url(#csrClipHealth)"/>
+              <image class="csr-img" href="images/csr/csr-environment.jpg" x="1288" y="251" width="334" height="181" preserveAspectRatio="xMidYMid slice" clip-path="url(#csrClipEnv)"/>
+              <path d="M849.8,68.4 Q855.0,47.0 877.0,45.8 L1354.0,20.2 Q1376.0,19.0 1370.8,40.4 L1281.2,404.6 Q1276.0,426.0 1254.0,424.9 L791.0,402.1 Q769.0,401.0 774.2,379.6 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M1367.3,95.8 Q1370.0,80.0 1386.0,79.0 L1644.0,62.0 Q1660.0,61.0 1657.4,76.8 L1633.6,220.2 Q1631.0,236.0 1615.0,236.6 L1358.0,245.4 Q1342.0,246.0 1344.7,230.2 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M1319.0,275.7 Q1322.0,260.0 1338.0,259.7 L1602.0,254.3 Q1618.0,254.0 1615.6,269.8 L1593.4,413.2 Q1591.0,429.0 1575.0,428.3 L1308.0,416.7 Q1292.0,416.0 1295.0,400.3 Z" fill="none" stroke="#fff" stroke-width="3"/>
+              <line x1="862" y1="84" x2="808" y2="272" stroke="#e31b23" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+        </div>
+      </div>
+
+      <!-- Focus areas -->
+      <div class="reveal mt-10 lg:mt-[1.6vw] xl:mt-[min(1.6vw,26px)] text-center">
+        <span class="csr-focus-label">Our Focus Areas</span>
+        <h3 class="csr-focus-title mt-1">Our Commitment to Society</h3>
+        <p class="csr-focus-text mt-1.5">We work towards creating a positive and lasting impact through four key pillars.</p>
+      </div>
+
+      <div class="csr-cards reveal mt-7 lg:mt-[1.8vw] xl:mt-[min(1.8vw,28px)]" style="--d:150ms">
+        <div class="csr-card">
+          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.6"/><path d="M8 20v-4.5a4 4 0 0 1 8 0V20"/><circle cx="5" cy="9.5" r="2"/><path d="M2 19v-3a3 3 0 0 1 4.2-2.75"/><circle cx="19" cy="9.5" r="2"/><path d="M22 19v-3a3 3 0 0 0-4.2-2.75"/></svg></span>
+          <div class="csr-card-body"><h4>Livelihoods</h4><p>Skill development and employment opportunities.</p></div>
+        </div>
+        <div class="csr-card">
+          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 9.5v6M9 12.5h6"/></svg></span>
+          <div class="csr-card-body"><h4>Healthcare</h4><p>Accessible healthcare for healthier communities.</p></div>
+        </div>
+        <div class="csr-card">
+          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><ellipse cx="13" cy="5" rx="7" ry="2.5"/><path d="M6 5v3c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5V5"/><path d="M20 8v3c0 1.38-3.13 2.5-7 2.5"/><path d="M20 11v3c0 1.38-3.13 2.5-7 2.5"/><ellipse cx="9" cy="14" rx="6" ry="2.2"/><path d="M3 14v3.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V14"/></svg></span>
+          <div class="csr-card-body"><h4>Financial<br />Empowerment</h4><p>Financial literacy for economic independence.</p></div>
+        </div>
+        <div class="csr-card">
+          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+          <div class="csr-card-body"><h4>Environment</h4><p>Greener tomorrow through sustainable practices.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GROUP OF COMPANIES ================= -->
+  <section id="group" class="grp-section relative overflow-hidden py-11 lg:py-[clamp(32px,3vw,52px)]">
+    <div class="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-[clamp(20px,2.6vw,48px)]">
+      <div class="reveal text-center">
+        <h2 class="grp-title">Our Group of Companies</h2>
+        <p class="grp-sub mt-1.5">A diversified group driving excellence across multiple sectors.</p>
+      </div>
+
+      <div class="grp-stage reveal mt-8 lg:mt-[clamp(8px,.9vw,16px)]" style="--d:120ms">
+        <svg class="grp-lines" viewBox="0 0 1488 320" aria-hidden="true">
+          <defs>
+            <filter id="grpGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="grpArcGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle cx="744" cy="160" r="140" fill="none" stroke="#ffffff" stroke-opacity=".32" stroke-width="1.5" />
+          <circle cx="744" cy="160" r="123" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="8" />
+          <g class="grp-arcs" filter="url(#grpArcGlow)">
+            <circle cx="744" cy="160" r="140" fill="none" stroke="#e31b23" stroke-opacity="1" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="151.5 879.6" transform="rotate(-92 744 160)" /><circle cx="744" cy="160" r="140" fill="none" stroke="#e31b23" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" stroke-dasharray="83.1 879.6" transform="rotate(-12 744 160)" /><circle cx="744" cy="160" r="140" fill="none" stroke="#e31b23" stroke-opacity="1" stroke-width="4" stroke-linecap="round" stroke-dasharray="112.4 879.6" transform="rotate(52 744 160)" /><circle cx="744" cy="160" r="140" fill="none" stroke="#e31b23" stroke-opacity="0.9" stroke-width="3" stroke-linecap="round" stroke-dasharray="97.7 879.6" transform="rotate(150 744 160)" /><circle cx="744" cy="160" r="140" fill="none" stroke="#e31b23" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="44.0 879.6" transform="rotate(205 744 160)" />
+          </g>
+          <g fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round">
+            <polyline points="477,76 545,76 619,97" />
+            <polyline points="521,244 570,244 619,223" />
+            <polyline points="1011,76 940,76 869,97" />
+            <polyline points="1011,244 925,244 869,223" />
+          </g>
+          <circle class="grp-dot" cx="477" cy="76" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" /><circle class="grp-dot" cx="619" cy="97" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" /><circle class="grp-dot" cx="521" cy="244" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" /><circle class="grp-dot" cx="619" cy="223" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" /><circle class="grp-dot" cx="1011" cy="76" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" /><circle class="grp-dot" cx="869" cy="97" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" /><circle class="grp-dot" cx="1011" cy="244" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" /><circle class="grp-dot" cx="869" cy="223" r="4.5" fill="#ff3b42" filter="url(#grpGlow)" />
+        </svg>
+
+        <div class="grp-core">
+          <div class="grp-disc">
+            <img src="images/group/victora-v-silver.png" alt="Victora Industries logo" />
+            <span>Victora<br />Industries<br />Group</span>
+          </div>
+        </div>
+
+        <a class="grp-card lt" href="https://www.junamahal.co.in/" target="_blank" rel="noopener" aria-label="Visit Juna Mahal website (opens in a new tab)">
+          <div class="grp-logo"><img src="images/group/jmimg.png" alt="Juna Mahal – Jungle Resort, Ranthambore" loading="lazy" /></div>
+          <span class="grp-rule"></span>
+          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg><i></i><span>Hospitality</span></div>
+        </a>
+        <a class="grp-card lb" href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-noida" target="_blank" rel="noopener" aria-label="Visit Radisson Blu Noida website (opens in a new tab)">
+          <div class="grp-logo"><div class="rad"><img src="images/group/radisson.svg" alt="Radisson" loading="lazy" /><small>Hotels &amp; Resorts</small></div></div>
+          <span class="grp-rule"></span>
+          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg><i></i><span>Hospitality</span></div>
+        </a>
+        <article class="grp-card rt">
+          <div class="grp-logo"><span class="name">AUTOSIS</span></div>
+          <span class="grp-rule"></span>
+          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><i></i><span>Automation &amp;<br />Engineering</span></div>
+        </article>
+        <article class="grp-card rb">
+          <div class="grp-logo"><span class="name">BCCM</span></div>
+          <span class="grp-rule"></span>
+          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><i></i><span>Components &amp;<br />Manufacturing</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AWARDS & CERTIFICATIONS ================= -->
+  <section id="certifications" class="cert-section relative overflow-hidden pt-9 pb-5 lg:pt-[clamp(32px,3vw,52px)] lg:pb-[clamp(14px,1.2vw,22px)]" aria-labelledby="certTitle">
+    <span class="cert-lines" aria-hidden="true"></span>
+    <svg class="cert-waves" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 210 C 260 120 520 300 820 210 S 1260 150 1440 190" fill="none" stroke="#13285a" stroke-opacity=".06" stroke-width="2" />
+      <path d="M0 240 C 300 170 560 320 860 240 S 1280 190 1440 225" fill="none" stroke="#13285a" stroke-opacity=".05" stroke-width="2" />
+      <path d="M0 300 L0 255 C 320 200 600 330 900 265 S 1300 230 1440 250 L1440 300 Z" fill="#ffffff" fill-opacity=".55" />
+    </svg>
+    <svg class="cert-ribbon tl" viewBox="0 0 262 200" aria-hidden="true">
+      <path d="M0 170 C 50 120 110 80 170 50 C 205 32 235 16 262 0 H300 C 250 26 200 52 150 80 C 90 112 40 150 0 196 Z" fill="#ffffff" fill-opacity=".75" />
+      <path d="M150 0 H262 C 232 20 196 40 140 62 C 166 42 184 22 196 0 Z" fill="#13285a" />
+      <path d="M0 152 C 45 112 100 74 150 48 C 172 36 190 20 204 0 H118 C 88 32 46 60 0 76 Z" fill="#e31b23" />
+    </svg>
+    <svg class="cert-ribbon br" viewBox="0 0 262 200" aria-hidden="true">
+      <path d="M0 170 C 50 120 110 80 170 50 C 205 32 235 16 262 0 H300 C 250 26 200 52 150 80 C 90 112 40 150 0 196 Z" fill="#ffffff" fill-opacity=".75" />
+      <path d="M150 0 H262 C 232 20 196 40 140 62 C 166 42 184 22 196 0 Z" fill="#13285a" />
+      <path d="M0 152 C 45 112 100 74 150 48 C 172 36 190 20 204 0 H118 C 88 32 46 60 0 76 Z" fill="#e31b23" />
+    </svg>
+
+    <div class="relative z-[1] mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-[clamp(20px,2.6vw,48px)]">
+      <div class="reveal text-center">
+        <p class="cert-eyebrow">Awards &amp; Certifications</p>
+        <h2 id="certTitle" class="cert-title">Our Recognition &amp; <em>Credentials</em></h2>
+      </div>
+
+      <div class="cert-carousel reveal" style="--d:120ms" role="region" aria-roledescription="carousel" aria-label="Certificates" tabindex="0">
+        <div class="cert-stage">
+          <span class="cert-glow" aria-hidden="true"></span>
+          <span class="cert-podium" aria-hidden="true"></span>
+          <div class="cert-track">
+            <button type="button" class="cert-item is-portrait"><span class="cert-frame"><img src="images/certificates-hd/certificate_01.jpg" alt="ISO 45001:2018 Occupational Health &amp; Safety Management System certificate" loading="lazy" /></span></button>
+            <button type="button" class="cert-item is-portrait"><span class="cert-frame"><img src="images/certificates-hd/certificate_02.jpg" alt="IQNet ISO 9001:2015 Quality Management System certificate – Unit IV, Faridabad" loading="lazy" /></span></button>
+            <button type="button" class="cert-item is-portrait"><span class="cert-frame"><img src="images/certificates-hd/certificate_03.jpg" alt="IQNet ISO 9001:2015 Quality Management System certificate – Unit VII, Mehsana" loading="lazy" /></span></button>
+            <button type="button" class="cert-item is-landscape"><span class="cert-frame"><img src="images/certificates-hd/certificate_04.jpg" alt="IATF 16949:2016 Quality Management System certificate – Unit IV" loading="lazy" /></span></button>
+            <button type="button" class="cert-item is-landscape"><span class="cert-frame"><img src="images/certificates-hd/certificate_05.jpg" alt="ISO 9001:2015 Quality Management System certificate – Unit VII" loading="lazy" /></span></button>
+            <button type="button" class="cert-item is-landscape"><span class="cert-frame"><img src="images/certificates-hd/certificate_06.jpg" alt="Quality Austria certificate – Unit VII" loading="lazy" /></span></button>
+            <button type="button" class="cert-item is-landscape"><span class="cert-frame"><img src="images/certificates-hd/certificate_07.jpg" alt="IATF 16949:2016 Quality Management System certificate – Unit VII" loading="lazy" /></span></button>
+          </div>
+        </div>
+
+        <button type="button" class="cert-arrow cert-prev" aria-label="Previous certificate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="cert-arrow cert-next" aria-label="Next certificate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div class="cert-dots" role="tablist" aria-label="Choose certificate"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer relative overflow-hidden">
+    <div class="relative mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-[clamp(24px,2.6vw,44px)]">
+      <div class="grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.75fr_1fr_1.05fr] lg:gap-0 lg:py-[clamp(16px,1.6vw,26px)]">
+
+        <!-- Brand -->
+        <div class="ft-col lg:pr-[2vw]">
+          <a href="index.html" class="ft-logo" aria-label="Victora Industries Pvt. Ltd. home">
+            <img class="ft-emblem" src="images/group/victora-v.png" alt="" />
+            <img class="ft-name" src="images/footer-logo-text.png" alt="Victora Industries Pvt. Ltd." />
+          </a>
+          <p class="ft-cert mt-5 lg:mt-[1.5vw] xl:mt-[min(1.5vw,24px)]">An IATF 16949, ISO 9001, ISO 45001<br />Certified Company</p>
+          <div class="ft-social mt-6 lg:mt-[2vw] xl:mt-[min(2vw,32px)]">
+            <a href="https://www.linkedin.com/company/victora-tool-engineers-pvt.-ltd" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.49h-4v-4.87c0-1.16-.02-2.66-1.67-2.66-1.67 0-1.93 1.27-1.93 2.58v4.95h-4v-11Z"/></svg></a>
+            <a href="https://www.youtube.com/channel/UCFNjZY8sNBQBSqbePH2XYCg" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9L15.5 12l-5.7 3.1Z"/></svg></a>
+            <a href="https://www.instagram.com/victoratool" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/victoratool" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14Z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="ft-col lg:pl-[2.4vw]">
+          <h3 class="ft-col-title">Quick Links</h3>
+          <nav class="ft-links" aria-label="Quick links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About Us</a>
+            <a href="customers.html">Customers</a>
+            <a href="index.html#infrastructure">Infrastructure</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Solutions -->
+        <div class="ft-col lg:pl-[1.8vw]">
+          <h3 class="ft-col-title">Our Solutions</h3>
+          <nav class="ft-links" aria-label="Our solutions">
+            <a href="index.html#infrastructure">Sheet Metal Components</a>
+            <a href="tool-room.html">Dies, Tools &amp; Panel Checkers</a>
+            <a href="press-shop.html">Press Shop &amp; Metal Forming</a>
+            <a href="weld-shop.html">Welding &amp; Fabrication</a>
+            <a href="flexible-mfg.html">Flexible Manufacturing</a>
+            <a href="tool-design.html">Tool Design &amp; Tool Room</a>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div class="ft-col lg:pl-[2.2vw]">
+          <h3 class="ft-col-title">Contact Us</h3>
+          <div class="ft-contact">
+            <a href="tel:+911294707000"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><span>+91-129-4707000, +91-9899542120</span></a>
+            <a href="mailto:info@victoraindustries.com"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>info@victoraindustries.com</span></a>
+            <div><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Faridabad, Haryana - 121001</span></div>
+            <a href="https://www.victoraindustries.com" target="_blank" rel="noopener"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></span><span>www.victoraindustries.com</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="ft-divider border-t"></div>
+      <div class="ft-bottom flex flex-col items-center gap-3 py-4 text-center sm:flex-row sm:justify-between sm:text-left lg:py-[clamp(10px,1vw,16px)]">
+        <p>&copy; 2026 Victora Industries Pvt. Ltd. All rights reserved.</p>
+        <nav class="flex items-center gap-3 sm:gap-[clamp(12px,1.1vw,18px)]" aria-label="Legal">
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= VIDEO MODAL ================= -->
+  <div id="videoModal" class="video-modal fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm" aria-hidden="true" role="dialog" aria-label="Company video">
+    <div class="modal-inner relative w-full max-w-5xl">
+      <button id="closeModal" class="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-brand transition" aria-label="Close video">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="aspect-video w-full overflow-hidden rounded-xl bg-black shadow-2xl">
+        <!-- Replace src with your company video -->
+        <video id="modalVideo" class="h-full w-full" controls playsinline preload="none">
+          <source src="videos/hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(() => {
+  /* ---------- Sticky header shadow ---------- */
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  const overlay = document.getElementById('mobileOverlay');
+
+  const setMenu = (open) => {
+    menuBtn.classList.toggle('is-open', open);
+    menu.classList.toggle('is-open', open);
+    overlay.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('no-scroll', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  overlay.addEventListener('click', () => setMenu(false));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
+
+  /* ---------- Mobile submenu ---------- */
+  document.querySelectorAll('.m-sub-toggle').forEach((btn) => btn.addEventListener('click', () => {
+    const li = btn.closest('.m-has-sub');
+    const open = li.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  }));
+
+  /* ---------- Hero slider ---------- */
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.dot')];
+  const DELAY = 6500;
+  let current = 0;
+  let timer;
+
+  const go = (i) => {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      s.classList.toggle('is-active', n === current);
+      s.setAttribute('aria-hidden', String(n !== current));
+    });
+    dots.forEach((d, n) => d.classList.toggle('is-active', n === current));
+  };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => go(current + 1), DELAY); };
+
+  document.getElementById('nextBtn').addEventListener('click', () => { go(current + 1); restart(); });
+  document.getElementById('prevBtn').addEventListener('click', () => { go(current - 1); restart(); });
+  dots.forEach((d) => d.addEventListener('click', () => { go(+d.dataset.go); restart(); }));
+
+  // swipe support
+  const hero = document.querySelector('.hero-panel');
+  let startX = null;
+  hero.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) { go(current + (dx < 0 ? 1 : -1)); restart(); }
+    startX = null;
+  });
+
+  restart();
+
+  /* ---------- Video modal ---------- */
+  const modal = document.getElementById('videoModal');
+  const modalVideo = document.getElementById('modalVideo');
+  const heroVideo = document.getElementById('heroVideo');
+
+  const openModal = () => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    heroVideo.pause();
+    modalVideo.currentTime = 0;
+    modalVideo.play().catch(() => {});
+  };
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    modalVideo.pause();
+    heroVideo.play().catch(() => {});
+  };
+  document.getElementById('watchBtn').addEventListener('click', openModal);
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeModal(); setMenu(false); }
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+})();
+
+  </script>
+
+  <script>
+  /* ---------- Awards & Certifications carousel ---------- */
+  (function () {
+    const root = document.querySelector('.cert-carousel');
+    if (!root) return;
+    const stage = root.querySelector('.cert-stage');
+    const items = Array.from(root.querySelectorAll('.cert-item'));
+    const dotsWrap = root.querySelector('.cert-dots');
+    const n = items.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 0;
+    let timer = null;
+    let swiped = false;
+
+    const dots = items.map((item, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cert-dot';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Certificate ' + (i + 1) + ' of ' + n);
+      b.addEventListener('click', () => { go(i); restart(); });
+      dotsWrap.appendChild(b);
+      item.setAttribute('aria-label', 'Certificate ' + (i + 1) + ' of ' + n + ': ' + item.querySelector('img').alt);
+      item.addEventListener('click', () => { if (swiped) return; if (i !== active) { go(i); restart(); } });
+      return b;
+    });
+
+    function layout() {
+      const W = stage.clientWidth;
+      const threeUp = W >= 860;
+      const gap = 44;
+      const sideScale = 0.82;
+      const centerScale = threeUp ? 1.14 : 1; // extra zoom for the middle certificate
+      const angle = 26;
+      const cw = items[active].offsetWidth * centerScale;
+      // widest neighbours of the active item, so the 3-up group never runs under the arrows
+      const sideSpan = (i) => items[(i + n) % n].offsetWidth * sideScale * Math.cos(angle * Math.PI / 180);
+      const half = cw / 2 + Math.max(sideSpan(active - 1), sideSpan(active + 1)) + gap;
+      const fit = Math.min(1, (W / 2 - 70) / half);
+
+      items.forEach((el, i) => {
+        let d = ((i - active) % n + n) % n;
+        if (d > n / 2) d -= n;
+        const w = el.offsetWidth;
+        let x = 0, z = 0, ry = 0, s = 1, o = 1, zi = 3;
+
+        if (d === 0) {
+          s = threeUp ? centerScale * fit : Math.min(1, (W - 12) / w);
+        } else if (threeUp && Math.abs(d) === 1) {
+          const sideW = w * sideScale * Math.cos(angle * Math.PI / 180);
+          x = d * (cw / 2 + sideW / 2 + gap) * fit;
+          z = -70; ry = -d * angle; s = sideScale * fit; zi = 2;
+        } else {
+          const sideW = w * 0.6;
+          x = Math.sign(d) * (threeUp ? cw / 2 + sideW + 140 : W * 0.75);
+          z = -200; ry = -Math.sign(d) * (threeUp ? 40 : 0); s = 0.6; o = 0; zi = 1;
+        }
+
+        el.style.transform = 'translateX(calc(-50% + ' + x.toFixed(1) + 'px)) translateZ(' + z + 'px) rotateY(' + ry + 'deg) scale(' + s.toFixed(3) + ')';
+        el.style.opacity = o;
+        el.style.zIndex = zi;
+        el.style.pointerEvents = o ? 'auto' : 'none';
+        el.classList.toggle('is-active', d === 0);
+        el.tabIndex = o && d !== 0 ? 0 : -1;
+        el.setAttribute('aria-hidden', o ? 'false' : 'true');
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === active);
+        dot.setAttribute('aria-selected', i === active ? 'true' : 'false');
+      });
+    }
+
+    function go(i) { active = (i + n) % n; layout(); }
+    const next = () => go(active + 1);
+    const prev = () => go(active - 1);
+
+    function stop() { clearInterval(timer); timer = null; }
+    function start() { if (!reduceMotion && !timer) timer = setInterval(next, 4500); }
+    function restart() { stop(); start(); }
+
+    root.querySelector('.cert-next').addEventListener('click', () => { next(); restart(); });
+    root.querySelector('.cert-prev').addEventListener('click', () => { prev(); restart(); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { next(); restart(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { prev(); restart(); e.preventDefault(); }
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) start(); });
+    document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+
+    // Swipe support
+    let sx = 0, sy = 0, tracking = false;
+    stage.addEventListener('pointerdown', (e) => { tracking = true; sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener('pointerup', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      swiped = Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy);
+      if (swiped) { dx < 0 ? next() : prev(); restart(); setTimeout(() => { swiped = false; }, 0); }
+    });
+    stage.addEventListener('pointercancel', () => { tracking = false; });
+
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 80); });
+
+    layout();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => { en.isIntersecting ? start() : stop(); });
+      }, { threshold: 0.25 }).observe(root);
+    } else {
+      start();
+    }
+  })();
+  </script>
+</body>
+</html>

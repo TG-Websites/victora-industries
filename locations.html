@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Locations | Victora Industries Pvt. Ltd.</title>
+  <meta name="description" content="Victora Industries locations: corporate office in Faridabad and manufacturing units across Haryana, Gujarat and Maharashtra." />
+  <link rel="icon" type="image/png" href="images/vimg.png" />
+  <link rel="apple-touch-icon" href="images/vimg.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+      colors: { navy: { DEFAULT: '#0d1d3a', 700: '#13284d', 900: '#081428' }, ink: '#14213d', heading: '#13285a', brand: { DEFAULT: '#e31b23', dark: '#c3141b' } },
+      maxWidth: { site: '1680px' } } } };
+  </script>
+  <style>
+html { scroll-behavior: smooth; }
+body.no-scroll { overflow: hidden; }
+
+/* ===== Header (from site) ===== */
+.site-header { transition: box-shadow .3s ease; }
+.site-header.is-scrolled { box-shadow: 0 6px 30px rgba(13,29,58,.10); }
+.nav-link { position: relative; display: inline-block; padding: 26px 0; font-size: 15px; font-weight: 600; color: #14213d; transition: color .25s ease; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 16px; height: 3px; border-radius: 2px; background: #e31b23; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.7,0,.2,1); }
+.nav-link:hover { color: #e31b23; }
+.nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav-link.is-active:hover { color: #14213d; }
+@media (min-width:1024px) and (max-width:1199px) { .nav-link { font-size: 13.5px; } }
+.has-dd { position: relative; }
+.dd-caret { display: inline-block; width: 10px; height: 10px; margin-left: 6px; vertical-align: 1px; transition: transform .3s ease; }
+.has-dd:hover .dd-caret, .has-dd:focus-within .dd-caret { transform: rotate(180deg); }
+.has-dd:hover > .nav-link, .has-dd:focus-within > .nav-link { color: #e31b23; }
+.has-dd:hover > .nav-link::after, .has-dd:focus-within > .nav-link::after { transform: scaleX(1); transform-origin: left; }
+.dd-panel { position: absolute; left: -18px; top: 100%; min-width: 270px; z-index: 60; background: #fff; border-radius: 0 0 10px 10px; overflow: hidden; border-top: 3px solid #e31b23; box-shadow: 0 24px 48px -16px rgba(13,29,58,.28), 0 0 0 1px rgba(13,29,58,.05); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .3s ease, visibility .25s; }
+.has-dd:hover .dd-panel, .has-dd:focus-within .dd-panel { opacity: 1; visibility: visible; transform: none; }
+.dd-panel a { position: relative; display: block; padding: 15px 22px; font-size: 14px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #14213d; border-bottom: 1px solid #e6e9ef; transition: color .25s ease, background .25s ease, padding .25s ease; }
+.dd-panel a:last-child { border-bottom: 0; }
+.dd-panel a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #e31b23; transform: scaleY(0); transition: transform .25s ease; }
+.dd-panel a:hover, .dd-panel a.is-current { color: #e31b23; background: #f7f8fb; padding-left: 28px; }
+.dd-panel a:hover::before, .dd-panel a.is-current::before { transform: scaleY(1); }
+.m-row { display: flex; align-items: center; border-bottom: 1px solid #eef1f5; }
+.m-row .m-link { flex: 1; border-bottom: 0; }
+.m-sub-toggle { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: #14213d; transition: transform .3s ease, color .25s; }
+.m-has-sub.is-open .m-sub-toggle { transform: rotate(180deg); color: #e31b23; }
+.m-sub { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.m-has-sub.is-open .m-sub { max-height: 340px; }
+.m-sub a { display: block; padding: 11px 0 11px 16px; font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: #3d4763; border-left: 2px solid #e6e9ef; transition: color .25s, border-color .25s; }
+.m-sub a:hover, .m-sub a.is-current { color: #e31b23; border-left-color: #e31b23; }
+.burger { position: relative; width: 20px; height: 14px; display: block; }
+.burger span { position: absolute; left: 0; height: 2px; width: 100%; background: #14213d; border-radius: 2px; transition: transform .3s ease, opacity .2s ease, top .3s ease; }
+.burger span:nth-child(1) { top: 0; } .burger span:nth-child(2) { top: 6px; width: 70%; } .burger span:nth-child(3) { top: 12px; }
+#menuBtn.is-open .burger span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+#menuBtn.is-open .burger span:nth-child(2) { opacity: 0; }
+#menuBtn.is-open .burger span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+.mobile-overlay { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+.mobile-overlay.is-open { opacity: 1; visibility: visible; }
+.mobile-menu { transform: translateX(100%); transition: transform .45s cubic-bezier(.7,0,.2,1); }
+.mobile-menu.is-open { transform: translateX(0); box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+.m-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; font-size: 17px; font-weight: 600; color: #14213d; border-bottom: 1px solid #eef1f5; transition: color .25s, padding .25s; }
+.m-link:hover { color: #e31b23; padding-left: 6px; }
+.m-link.is-active { color: #e31b23; }
+.mobile-menu li { opacity: 0; transform: translateX(20px); transition: opacity .4s ease, transform .4s ease; }
+.mobile-menu.is-open li { opacity: 1; transform: none; }
+.mobile-menu.is-open li:nth-child(1) { transition-delay: .10s; }
+.mobile-menu.is-open li:nth-child(2) { transition-delay: .14s; }
+.mobile-menu.is-open li:nth-child(3) { transition-delay: .18s; }
+.mobile-menu.is-open li:nth-child(4) { transition-delay: .22s; }
+.mobile-menu.is-open li:nth-child(5) { transition-delay: .26s; }
+.mobile-menu.is-open li:nth-child(6) { transition-delay: .30s; }
+.mobile-menu.is-open li:nth-child(7) { transition-delay: .34s; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 6px; font-size: 16px; font-weight: 600; background: #e31b23; color: #fff; box-shadow: 0 10px 30px -10px rgba(227,27,35,.7); transition: all .3s ease; white-space: nowrap; }
+.btn-primary:hover { background: #c3141b; transform: translateY(-2px); }
+.btn-primary svg { transition: transform .3s ease; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+/* ================= INNER PAGE BANNER (same as Overview page) ================= */
+.sec-line { display: inline-block; width: 38px; height: 3px; border-radius: 2px; background: #e31b23; }
+.page-banner {
+  background:
+    linear-gradient(90deg, rgba(13, 34, 84, .97) 0%, rgba(13, 34, 84, .9) 42%, rgba(13, 34, 84, .5) 100%),
+    url("images/about-building.webp") center 35% / cover no-repeat;
+}
+.page-banner::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 70%); mask-image: linear-gradient(90deg, #000, transparent 70%);
+}
+.pb-title { font-size: 34px; font-weight: 700; line-height: 1.08; color: #fff; letter-spacing: -0.01em; }
+.pb-crumbs { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .8); }
+.pb-crumbs a:hover { color: #fff; }
+.pb-crumbs .cur { color: #fff; font-weight: 600; }
+@media (min-width: 1024px) {
+  .pb-title { font-size: clamp(36px, 3.4vw, 56px); }
+  .pb-crumbs { font-size: clamp(14px, 1vw, 16px); }
+}
+
+/* ===== Footer (from site) ===== */
+.site-footer { background: #0d2254; color: #fff; }
+.ft-logo { display: flex; align-items: center; gap: 14px; }
+.ft-logo .ft-emblem { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.55), 0 8px 20px rgba(0,0,0,.35); }
+.ft-logo .ft-name { width: 190px; height: auto; }
+.ft-cert { font-size: 14px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,.95); }
+.ft-social { display: flex; gap: 12px; }
+.ft-social a { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); color: #fff; transition: background .3s ease, border-color .3s ease, transform .3s ease; }
+.ft-social a:hover { background: #e31b23; border-color: #e31b23; transform: translateY(-3px); }
+.ft-social svg { width: 46%; height: 46%; }
+.ft-col-title { font-size: 18px; font-weight: 700; color: #fff; }
+.ft-links { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.ft-links a { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.92); transition: color .25s ease, padding .25s ease; }
+.ft-links a:hover { color: #fff; padding-left: 4px; text-decoration: underline; text-decoration-color: #e31b23; text-underline-offset: 4px; }
+.ft-contact { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ft-contact a, .ft-contact div { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.92); }
+.ft-contact a:hover { color: #fff; }
+.ft-contact .ft-ic { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); transition: background .3s ease, border-color .3s ease; }
+.ft-contact a:hover .ft-ic { background: #e31b23; border-color: #e31b23; }
+.ft-ic svg { width: 50%; height: 50%; }
+.ft-divider { border-color: rgba(255,255,255,.55); }
+.ft-bottom { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.92); }
+.ft-bottom nav a { transition: color .25s ease; }
+.ft-bottom nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: #e31b23; text-underline-offset: 4px; }
+.ft-sep { width: 1px; height: 14px; background: rgba(255,255,255,.7); }
+@media (min-width: 1024px) {
+  .ft-col + .ft-col { border-left: 2px solid rgba(255,255,255,.75); }
+  .ft-logo { gap: clamp(10px,1vw,16px); }
+  .ft-logo .ft-emblem { width: clamp(56px,5.2vw,84px); height: clamp(56px,5.2vw,84px); }
+  .ft-logo .ft-name { width: clamp(150px,13.5vw,224px); }
+  .ft-cert { font-size: clamp(12px,1.05vw,17px); }
+  .ft-social { gap: clamp(10px,1vw,16px); }
+  .ft-social a { width: clamp(36px,3.15vw,52px); height: clamp(36px,3.15vw,52px); }
+  .ft-col-title { font-size: clamp(16px,1.55vw,25px); }
+  .ft-links { margin-top: clamp(12px,1.3vw,22px); gap: clamp(4px,.5vw,8px); }
+  .ft-links a { font-size: clamp(13px,1.2vw,19.5px); }
+  .ft-contact { margin-top: clamp(12px,1.3vw,22px); gap: clamp(8px,.85vw,14px); }
+  .ft-contact a, .ft-contact div { font-size: clamp(11.5px,1vw,16px); gap: clamp(10px,1vw,16px); }
+  .ft-contact .ft-ic { width: clamp(28px,2.7vw,44px); height: clamp(28px,2.7vw,44px); }
+  .ft-bottom { font-size: clamp(12px,1vw,16px); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ================= LOCATIONS ================= */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.lc-wrap{position:relative;max-width:1600px;margin:0 auto;padding:0 20px}
+@media(min-width:640px){.lc-wrap{padding:0 32px}}
+@media(min-width:1024px){.lc-wrap{padding:0 40px}}
+@media(min-width:1280px){.lc-wrap{padding:0 56px}}
+.lc-sec{padding:40px 0}
+.lc-label{display:inline-flex;align-items:center;gap:12px;font-size:18px;font-weight:700;color:#e31b23;text-transform:uppercase}
+.lc-label::before{content:"";width:38px;height:3px;border-radius:2px;background:#e31b23}
+.lc-h2{margin-top:10px;font-size:32px;font-weight:700;line-height:1.12;letter-spacing:-.015em;color:#13285a}
+.lc-h2 span{color:#e31b23}
+
+/* Hero */
+.lc-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(55% 70% at 85% 0%,rgba(64,120,210,.35),transparent 70%),radial-gradient(45% 60% at 0% 100%,rgba(227,27,35,.2),transparent 70%),linear-gradient(125deg,#081428,#0d2254 55%,#13285a)}
+.lc-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(60% 80% at 80% 40%,#000,transparent);mask-image:radial-gradient(60% 80% at 80% 40%,#000,transparent)}
+.lc-hero-in{position:relative;padding:36px 0 40px;text-align:center}
+.lc-eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff5a4f}
+.lc-title{margin:10px auto 0;max-width:980px;font-size:36px;font-weight:800;line-height:1.08;letter-spacing:-.025em}
+.lc-title span{background:linear-gradient(90deg,#ff4d4f,#e31b23);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lc-lead{margin:14px auto 0;max-width:720px;font-size:16px;font-weight:500;line-height:1.6;color:rgba(255,255,255,.82)}
+.lc-stats{margin:24px auto 0;display:inline-grid;grid-template-columns:repeat(3,auto);border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lc-stats div{padding:12px 18px;text-align:center}
+.lc-stats div+div{border-left:1px solid rgba(255,255,255,.14)}
+.lc-stats b{display:block;font-size:26px;font-weight:800;line-height:1;color:#fff}
+.lc-stats span{display:block;margin-top:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+
+/* Head office */
+.lc-hq-sec{background:#fff}
+.lc-hq{display:grid;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 40px 80px -40px rgba(13,34,84,.45),0 0 0 1px rgba(13,34,84,.06)}
+.lc-hq-info{display:flex;flex-direction:column;align-items:flex-start;padding:24px 20px}
+.lc-hq-info h2{margin-top:10px;font-size:26px;font-weight:700;line-height:1.15;color:#13285a}
+.lc-hq-info h2 span{color:#e31b23}
+.lc-addr{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;font-weight:500;line-height:1.55;color:#2b3550}
+.lc-addr i{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:34px;height:34px;border-radius:10px;background:rgba(227,27,35,.08);color:#e31b23}
+.lc-addr i svg{width:18px;height:18px}
+.lc-addr.big{margin-top:16px;font-size:16px}
+.lc-hq-links{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.lc-hq-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#f5f7fb;border:1px solid #e6ebf3;font-size:14px;font-weight:600;color:#13285a;transition:background .3s,color .3s,border-color .3s}
+.lc-hq-links a:hover{background:#13285a;border-color:#13285a;color:#fff}
+.lc-hq-links svg{width:16px;height:16px;color:#e31b23}
+.lc-hq-links a:hover svg{color:#fff}
+.lc-hq-btn{margin-top:22px}
+.lc-hq-map{position:relative;min-height:260px;background:#e8ecf4}
+.lc-hq-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* All locations */
+.lc-all{background:linear-gradient(180deg,#f5f7fb,#eef2f8)}
+.lc-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.lc-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.lc-chips::-webkit-scrollbar{display:none}
+.lc-chip{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #dfe5ee;font-size:13.5px;font-weight:600;color:#3d4763;transition:background .3s,color .3s,border-color .3s}
+.lc-chip b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#eef2f8;font-size:12px;color:#13285a;transition:background .3s,color .3s}
+.lc-chip:hover{border-color:#13285a;color:#13285a}
+.lc-chip[aria-pressed="true"]{background:#13285a;border-color:#13285a;color:#fff}
+.lc-chip[aria-pressed="true"] b{background:#e31b23;color:#fff}
+.lc-grid{margin-top:22px;display:grid;gap:12px}
+.lc-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:20px 18px;border-radius:20px;background:#fff;border:1px solid #e3e8f0;box-shadow:0 18px 36px -30px rgba(19,40,90,.55);isolation:isolate;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.lc-card[hidden]{display:none}
+.lc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#e31b23;transform:scaleY(0);transform-origin:top;transition:transform .5s ease}
+.lc-card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(19,40,90,.6);border-color:#d5dce8}
+.lc-card:hover::before{transform:scaleY(1)}
+.lc-card.lc-pop{animation:lcPop .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes lcPop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lc-num{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:48px;padding:0 10px;border-radius:14px;background:linear-gradient(140deg,#0d2254,#13285a);font-size:16px;font-weight:800;letter-spacing:.02em;color:#fff;transition:background .4s}
+.lc-card:hover .lc-num{background:#e31b23}
+.lc-state{padding:5px 11px;border-radius:999px;background:#f1f4f9;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5a6582}
+.lc-card h3{font-size:19px;font-weight:700;line-height:1.2;color:#13285a}
+.lc-card .lc-addr{flex:1}
+.lc-actions{display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px solid #eef1f5}
+.lc-go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:12px;background:#f5f7fb;border:1px solid #e6ebf3;font-size:13.5px;font-weight:700;color:#13285a;transition:background .3s,color .3s,border-color .3s}
+.lc-go svg{width:16px;height:16px;color:#e31b23;transition:color .3s}
+.lc-go:hover{background:#e31b23;border-color:#e31b23;color:#fff}
+.lc-go:hover svg{color:#fff}
+.lc-copy{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:42px;height:42px;border-radius:12px;border:1px solid #e6ebf3;color:#5a6582;transition:background .3s,color .3s,border-color .3s}
+.lc-copy svg{width:17px;height:17px}
+.lc-copy:hover{background:#13285a;border-color:#13285a;color:#fff}
+.lc-copy::after{content:"Copied";position:absolute;bottom:calc(100% + 8px);right:0;padding:4px 8px;border-radius:6px;background:#13285a;font-size:11px;font-weight:700;color:#fff;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .25s,transform .25s}
+.lc-copy.is-done::after{opacity:1;transform:none}
+/* corporate office card */
+.lc-card.is-hq{background:radial-gradient(70% 70% at 100% 0%,rgba(64,120,210,.35),transparent 70%),linear-gradient(150deg,#081428,#0d2254 60%,#13285a);border-color:transparent;color:#fff}
+.lc-card.is-hq .lc-num{background:#e31b23}
+.lc-card.is-hq .lc-state{background:rgba(255,255,255,.12);color:#fff}
+.lc-card.is-hq h3{color:#fff}
+.lc-card.is-hq .lc-addr{color:rgba(255,255,255,.85)}
+.lc-card.is-hq .lc-addr i{background:rgba(255,255,255,.1);color:#ff5a4f}
+.lc-card.is-hq .lc-actions{border-top-color:rgba(255,255,255,.14)}
+.lc-card.is-hq .lc-go{background:#e31b23;border-color:#e31b23;color:#fff}
+.lc-card.is-hq .lc-go svg{color:#fff}
+.lc-card.is-hq .lc-go:hover{background:#c3141b}
+.lc-card.is-hq .lc-copy{border-color:rgba(255,255,255,.25);color:#fff}
+
+/* CTA */
+.lc-cta{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(60% 140% at 0% 0%,rgba(64,120,210,.4),transparent 70%),radial-gradient(40% 100% at 100% 100%,rgba(227,27,35,.28),transparent 70%),linear-gradient(100deg,#081428,#0d2254 60%,#13285a);color:#fff;box-shadow:0 34px 60px -34px rgba(13,34,84,.8)}
+.lc-cta::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:5px;border-radius:0 4px 4px 0;background:#e31b23}
+.lc-cta .in{position:relative;display:flex;flex-direction:column;gap:16px;padding:22px}
+.lc-cta small{display:block;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+.lc-cta h2{margin-top:4px;font-size:clamp(22px,6vw,32px);font-weight:700;line-height:1.15}
+
+@media(min-width:640px){
+  .lc-title{font-size:50px}
+  .lc-sec{padding:48px 0}
+  .lc-stats div{padding:14px 32px}
+  .lc-stats b{font-size:30px}
+  .lc-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .lc-hq-info{padding:32px 30px}
+  .lc-hq-map{min-height:320px}
+}
+@media(min-width:768px){.lc-cta .in{flex-direction:row;align-items:center;justify-content:space-between;padding:clamp(20px,1.8vw,30px) clamp(28px,3vw,48px)}.lc-cta h2{font-size:clamp(26px,2.6vw,42px)}.lc-cta small{font-size:clamp(14px,1.1vw,18px)}}
+@media(min-width:1024px){
+  .lc-label{font-size:clamp(15px,1.31vw,22px)}
+  .lc-h2{font-size:clamp(26px,2.85vw,48px)}
+  .lc-sec{padding:clamp(36px,3vw,56px) 0}
+  .lc-hero-in{padding:clamp(34px,2.8vw,52px) 0}
+  .lc-eyebrow{font-size:clamp(13px,1vw,16px)}
+  .lc-title{font-size:clamp(44px,4vw,70px)}
+  .lc-lead{font-size:clamp(15px,1.3vw,22px);max-width:860px}
+  .lc-stats b{font-size:clamp(30px,2.6vw,44px)}
+  .lc-stats span{font-size:clamp(11.5px,.85vw,14px)}
+  .lc-stats div{padding:clamp(14px,1.3vw,22px) clamp(32px,3vw,56px)}
+  .lc-hq{grid-template-columns:1fr 1.15fr;border-radius:30px}
+  .lc-hq-info{justify-content:center;padding:clamp(30px,3vw,56px)}
+  .lc-hq-info h2{font-size:clamp(26px,2.4vw,40px)}
+  .lc-addr.big{font-size:clamp(15px,1.15vw,19px)}
+  .lc-hq-links a{font-size:clamp(13.5px,1vw,16px)}
+  .lc-hq-map{min-height:clamp(320px,26vw,440px)}
+  .lc-chip{height:clamp(40px,2.9vw,46px);font-size:clamp(13.5px,1vw,15.5px);padding:0 clamp(14px,1.2vw,20px)}
+  .lc-grid{grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.4vw,24px);margin-top:clamp(22px,2vw,34px)}
+  .lc-card{padding:clamp(20px,1.8vw,30px)}
+  .lc-card h3{font-size:clamp(18px,1.45vw,24px)}
+  .lc-card .lc-addr{font-size:clamp(14px,1.02vw,16.5px)}
+}
+@media(min-width:1440px){.lc-grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.lc-card.lc-pop{animation:none}}
+/* Mobile: keep the stats box inside the screen */
+@media(max-width:639px){
+  .lc-stats{display:grid;width:100%;grid-template-columns:repeat(3,1fr)}
+  .lc-stats div{padding:12px 6px}
+  .lc-stats b{font-size:24px}
+  .lc-stats span{font-size:10px;letter-spacing:.04em;line-height:1.3}
+  .lc-hq-links a{max-width:100%;font-size:13px;padding:10px 12px;overflow-wrap:anywhere}
+}
+/* ===== Mobile menu: drop-down panel under the header (instead of side drawer) ===== */
+@media (max-width: 1023px) {
+  #mobileMenu.mobile-menu {
+    top: 68px; left: 0; right: 0; width: auto; max-width: none; height: auto;
+    max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px); overflow-y: auto;
+    border-top: 1px solid #eef1f5; border-radius: 0 0 18px 18px;
+    box-shadow: 0 24px 40px -18px rgba(13, 34, 84, .35);
+    transform: translateY(-14px); opacity: 0; visibility: hidden;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s ease, visibility .35s;
+  }
+  #mobileMenu.mobile-menu.is-open { transform: none; opacity: 1; visibility: visible; box-shadow: 0 24px 40px -18px rgba(13, 34, 84, .35); }
+  #mobileMenu > div { height: auto; padding: 6px 20px 14px; }
+  #mobileMenu .m-link { padding: 13px 0; font-size: 15.5px; }
+  #mobileMenu .m-link:hover { padding-left: 4px; }
+  #mobileMenu .m-sub a { padding: 10px 0 10px 14px; font-size: 13px; }
+  #mobileMenu li { transform: translateY(-6px); }
+  #mobileMenu.is-open li { transform: none; }
+  #mobileMenu li:last-child > .m-link, #mobileMenu li:last-child .m-row { border-bottom: 0; }
+  #mobileOverlay { top: 68px; background: rgba(8, 20, 40, .35); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+  </style>
+</head>
+<body class="font-sans antialiased text-ink bg-white">
+
+  <!-- ================= HEADER ================= -->
+  <header id="siteHeader" class="site-header fixed inset-x-0 top-0 z-50 bg-white">
+    <div class="mx-auto flex h-[68px] lg:h-[80px] max-w-site items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12">
+      <!-- Logo -->
+      <a href="index.html" class="shrink-0" aria-label="Victora Industries home">
+        <img src="images/vclogo.png" alt="Victora Industries Pvt. Ltd. – An IATF 16949, ISO 9001, ISO 45001 Certified Company"
+             class="h-[42px] sm:h-[46px] lg:h-[62px] xl:h-[68px] w-auto" />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:block" aria-label="Main navigation">
+        <ul class="flex items-center gap-6 xl:gap-[30px]">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="has-dd">
+            <a href="overview.html" class="nav-link" aria-haspopup="true">Company<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="overview.html" role="menuitem">Overview</a>
+              <a href="milestones.html" role="menuitem">Key Milestones</a>
+              <a href="manufacturing-plants.html" role="menuitem">Manufacturing Plants</a>
+              <a href="future-plans.html" role="menuitem">Future Plans</a>
+            </div>
+          </li>
+          <li class="has-dd">
+            <a href="#" class="nav-link" aria-haspopup="true">Infrastructure<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="press-shop.html" role="menuitem">Press Shop</a>
+              <a href="weld-shop.html" role="menuitem">Weld Shop</a>
+              <a href="flexible-mfg.html" role="menuitem">Flexible Mfg.</a>
+              <a href="tool-design.html" role="menuitem">Tool Design</a>
+              <a href="tool-room.html" role="menuitem">Tool Room</a>
+              <a href="elevator-mfg.html" role="menuitem">Elevator Mfg.</a>
+            </div>
+          </li>
+          <li><a href="customers.html" class="nav-link">Customers</a></li>
+          <li><a href="csr.html" class="nav-link">CSR</a></li>
+          <li><a href="careers.html" class="nav-link">Careers</a></li>
+          <li class="has-dd dd-right">
+            <a href="contact.html" class="nav-link is-active" aria-haspopup="true">Contact Us<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
+            <div class="dd-panel" role="menu">
+              <a href="locations.html" role="menuitem" class="is-current" aria-current="page">Locations</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Spacer to balance layout on xl like reference -->
+      <div class="hidden 2xl:block w-[220px]"></div>
+
+      <!-- Mobile toggle -->
+      <button id="menuBtn" class="lg:hidden relative h-11 w-11 rounded-full border border-slate-200 flex items-center justify-center"
+              aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="burger"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="mobileOverlay" class="mobile-overlay fixed inset-0 z-40 bg-navy-900/60 backdrop-blur-sm lg:hidden"></div>
+  <aside id="mobileMenu" class="mobile-menu fixed right-0 top-0 z-[45] h-full w-[84%] max-w-[360px] bg-white lg:hidden" aria-hidden="true">
+    <div class="flex h-full flex-col pt-[88px] pb-8 px-7">
+      <ul class="space-y-1">
+        <li><a href="index.html" class="m-link">Home</a></li>
+        <li class="m-has-sub">
+          <div class="m-row">
+            <a href="overview.html" class="m-link">Company</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Company pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="overview.html">Overview</a>
+            <a href="milestones.html">Key Milestones</a>
+            <a href="manufacturing-plants.html">Manufacturing Plants</a>
+            <a href="future-plans.html">Future Plans</a>
+          </div>
+        </li>
+        <li class="m-has-sub">
+          <div class="m-row">
+            <a href="#" class="m-link">Infrastructure</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Infrastructure pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="press-shop.html">Press Shop</a>
+            <a href="weld-shop.html">Weld Shop</a>
+            <a href="flexible-mfg.html">Flexible Mfg.</a>
+            <a href="tool-design.html">Tool Design</a>
+            <a href="tool-room.html">Tool Room</a>
+            <a href="elevator-mfg.html">Elevator Mfg.</a>
+          </div>
+        </li>
+        <li><a href="customers.html" class="m-link">Customers</a></li>
+        <li><a href="csr.html" class="m-link">CSR</a></li>
+        <li><a href="careers.html" class="m-link">Careers</a></li>
+        <li class="m-has-sub is-open">
+          <div class="m-row">
+            <a href="contact.html" class="m-link is-active">Contact Us</a>
+            <button type="button" class="m-sub-toggle" aria-label="Show Contact pages" aria-expanded="true"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          </div>
+          <div class="m-sub">
+            <a href="locations.html" class="is-current" aria-current="page">Locations</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="lc-hero pt-[68px] lg:pt-[80px]">
+      <div class="lc-wrap">
+        <div class="lc-hero-in reveal">
+          <span class="lc-eyebrow">Our Locations</span>
+          <h1 class="lc-title">Our Presence <span>Across India</span></h1>
+          <p class="lc-lead">From our corporate office in Faridabad to manufacturing units across Haryana, Gujarat and Maharashtra.</p>
+          <div class="lc-stats">
+            <div><b>12</b><span>Manufacturing units</span></div>
+            <div><b>3</b><span>States</span></div>
+            <div><b>1</b><span>Corporate office</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HEAD OFFICE ================= -->
+    <section class="lc-sec lc-hq-sec">
+      <div class="lc-wrap">
+        <div class="lc-hq reveal">
+          <div class="lc-hq-info">
+            <span class="lc-label">Head Office</span>
+            <h2>Victora Industries <span>Pvt. Ltd.</span></h2>
+            <p class="lc-addr big"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 1146, First Floor, Sector-58, Faridabad, Haryana</span></p>
+            <div class="lc-hq-links">
+              <a href="tel:+911294707000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>+91-129-4707000</a>
+              <a href="mailto:info@victoraindustries.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>info@victoraindustries.com</a>
+            </div>
+            <a class="btn-primary lc-hq-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+1146%2C+First+Floor%2C+Sector-58%2C+Faridabad%2C+Haryana" target="_blank" rel="noopener">Reach to Us <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="lc-hq-map"><iframe src="https://maps.google.com/maps?q=Victora+Industries%2C+Plot+No.+1146%2C+Sector+58%2C+Faridabad%2C+Haryana+121004&amp;z=14&amp;output=embed" title="Victora Industries head office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ALL LOCATIONS ================= -->
+    <section class="lc-sec lc-all">
+      <div class="lc-wrap">
+        <div class="lc-head reveal">
+          <div>
+            <span class="lc-label">Corporate Office &amp; Units</span>
+            <h2 class="lc-h2">All Our <span>Locations</span></h2>
+          </div>
+          <div class="lc-chips" role="group" aria-label="Filter by state"><button type="button" class="lc-chip" data-f="All" aria-pressed="true">All Locations <b>13</b></button><button type="button" class="lc-chip" data-f="Haryana" aria-pressed="false">Haryana <b>9</b></button><button type="button" class="lc-chip" data-f="Gujarat" aria-pressed="false">Gujarat <b>2</b></button><button type="button" class="lc-chip" data-f="Maharashtra" aria-pressed="false">Maharashtra <b>2</b></button></div>
+        </div>
+        <div class="lc-grid" id="lcGrid">
+          <article class="lc-card is-hq reveal" data-state="Haryana" style="--d:0ms">
+            <div class="lc-top"><span class="lc-num">HQ</span><span class="lc-state">Head Office</span></div>
+            <h3>Corporate Office</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 1146, Sector-58, Faridabad, Haryana 121004</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+1146%2C+Sector-58%2C+Faridabad%2C+Haryana+121004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 1146, Sector-58, Faridabad, Haryana 121004" aria-label="Copy address of Corporate Office"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:70ms">
+            <div class="lc-top"><span class="lc-num">I</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit I</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 46, Sector-25, Faridabad, Haryana 121004</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+46%2C+Sector-25%2C+Faridabad%2C+Haryana+121004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 46, Sector-25, Faridabad, Haryana 121004" aria-label="Copy address of Unit I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:140ms">
+            <div class="lc-top"><span class="lc-num">II</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit II</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 118, Sector-25, Faridabad, Haryana 121004</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+118%2C+Sector-25%2C+Faridabad%2C+Haryana+121004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 118, Sector-25, Faridabad, Haryana 121004" aria-label="Copy address of Unit II"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:0ms">
+            <div class="lc-top"><span class="lc-num">III</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit III</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 340, Sector-25, Faridabad, Haryana 121004</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+340%2C+Sector-25%2C+Faridabad%2C+Haryana+121004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 340, Sector-25, Faridabad, Haryana 121004" aria-label="Copy address of Unit III"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:70ms">
+            <div class="lc-top"><span class="lc-num">IV</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit IV</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 1136, Sector-58, Faridabad, Haryana 121004</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+1136%2C+Sector-58%2C+Faridabad%2C+Haryana+121004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 1136, Sector-58, Faridabad, Haryana 121004" aria-label="Copy address of Unit IV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:140ms">
+            <div class="lc-top"><span class="lc-num">V</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit V</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 290, Sector-58, Faridabad, Haryana</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+290%2C+Sector-58%2C+Faridabad%2C+Haryana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 290, Sector-58, Faridabad, Haryana" aria-label="Copy address of Unit V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:0ms">
+            <div class="lc-top"><span class="lc-num">VI</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit VI</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 1049, Sector-58, Faridabad, Haryana</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+1049%2C+Sector-58%2C+Faridabad%2C+Haryana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 1049, Sector-58, Faridabad, Haryana" aria-label="Copy address of Unit VI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Gujarat" style="--d:70ms">
+            <div class="lc-top"><span class="lc-num">VII</span><span class="lc-state">Becharaji, Gujarat</span></div>
+            <h3>Unit VII</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Survey No. 1052/1053, Harij Road, Becharaji, Mehsana, Gujarat</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Survey+No.+1052%2F1053%2C+Harij+Road%2C+Becharaji%2C+Mehsana%2C+Gujarat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Survey No. 1052/1053, Harij Road, Becharaji, Mehsana, Gujarat" aria-label="Copy address of Unit VII"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:140ms">
+            <div class="lc-top"><span class="lc-num">VIII</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit VIII</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Plot No. 1146 (Tool Room), Sector-58, Faridabad, Haryana</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Plot+No.+1146+%28Tool+Room%29%2C+Sector-58%2C+Faridabad%2C+Haryana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Plot No. 1146 (Tool Room), Sector-58, Faridabad, Haryana" aria-label="Copy address of Unit VIII"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Haryana" style="--d:0ms">
+            <div class="lc-top"><span class="lc-num">IX</span><span class="lc-state">Faridabad, Haryana</span></div>
+            <h3>Unit IX</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>M/s Banga Udyog, Plot No. 2-E/111 A, B.P. NIT, Faridabad, Haryana</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+M%2Fs+Banga+Udyog%2C+Plot+No.+2-E%2F111+A%2C+B.P.+NIT%2C+Faridabad%2C+Haryana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="M/s Banga Udyog, Plot No. 2-E/111 A, B.P. NIT, Faridabad, Haryana" aria-label="Copy address of Unit IX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Maharashtra" style="--d:70ms">
+            <div class="lc-top"><span class="lc-num">X</span><span class="lc-state">Pune, Maharashtra</span></div>
+            <h3>Unit X</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Phase-2, Plot No. B/73/2/B, Chakan Industrial Estate, Bhamboli Phata, Khed, Pune, Maharashtra 410501</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Phase-2%2C+Plot+No.+B%2F73%2F2%2FB%2C+Chakan+Industrial+Estate%2C+Bhamboli+Phata%2C+Khed%2C+Pune%2C+Maharashtra+410501" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Phase-2, Plot No. B/73/2/B, Chakan Industrial Estate, Bhamboli Phata, Khed, Pune, Maharashtra 410501" aria-label="Copy address of Unit X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Maharashtra" style="--d:140ms">
+            <div class="lc-top"><span class="lc-num">XI</span><span class="lc-state">Pune, Maharashtra</span></div>
+            <h3>Unit XI</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>Santosh Nagar, Khed, Pune, Maharashtra 410501</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+Santosh+Nagar%2C+Khed%2C+Pune%2C+Maharashtra+410501" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="Santosh Nagar, Khed, Pune, Maharashtra 410501" aria-label="Copy address of Unit XI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+          <article class="lc-card reveal" data-state="Gujarat" style="--d:0ms">
+            <div class="lc-top"><span class="lc-num">XII</span><span class="lc-state">Ahmedabad, Gujarat</span></div>
+            <h3>Unit XII</h3>
+            <p class="lc-addr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><span>AV-36, GIDC Sanand, Ahmedabad, Gujarat</span></p>
+            <div class="lc-actions"><a class="lc-go" href="https://www.google.com/maps/search/?api=1&amp;query=Victora+AV-36%2C+GIDC+Sanand%2C+Ahmedabad%2C+Gujarat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg> Get Directions</a><button type="button" class="lc-copy" data-addr="AV-36, GIDC Sanand, Ahmedabad, Gujarat" aria-label="Copy address of Unit XII"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <div class="lc-wrap py-5 lg:py-[clamp(20px,1.6vw,28px)]"><section class="lc-cta reveal"><div class="in"><div><small>Don&#x27;t Hesitate To Ask</small><h2>Request a Quick Quote</h2></div><a href="contact.html" class="btn-primary">Get in Touch <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section></div>
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer relative overflow-hidden">
+    <div class="relative mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-[clamp(24px,2.6vw,44px)]">
+      <div class="grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.75fr_1fr_1.05fr] lg:gap-0 lg:py-[clamp(16px,1.6vw,26px)]">
+
+        <!-- Brand -->
+        <div class="ft-col lg:pr-[2vw]">
+          <a href="index.html" class="ft-logo" aria-label="Victora Industries Pvt. Ltd. home">
+            <img class="ft-emblem" src="images/group/victora-v.png" alt="" />
+            <img class="ft-name" src="images/footer-logo-text.png" alt="Victora Industries Pvt. Ltd." />
+          </a>
+          <p class="ft-cert mt-5 lg:mt-[1.5vw] xl:mt-[min(1.5vw,24px)]">An IATF 16949, ISO 9001, ISO 45001<br />Certified Company</p>
+          <div class="ft-social mt-6 lg:mt-[2vw] xl:mt-[min(2vw,32px)]">
+            <a href="https://www.linkedin.com/company/victora-tool-engineers-pvt.-ltd" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.49h-4v-4.87c0-1.16-.02-2.66-1.67-2.66-1.67 0-1.93 1.27-1.93 2.58v4.95h-4v-11Z"/></svg></a>
+            <a href="https://www.youtube.com/channel/UCFNjZY8sNBQBSqbePH2XYCg" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9L15.5 12l-5.7 3.1Z"/></svg></a>
+            <a href="https://www.instagram.com/victoratool" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/victoratool" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5H14Z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="ft-col lg:pl-[2.4vw]">
+          <h3 class="ft-col-title">Quick Links</h3>
+          <nav class="ft-links" aria-label="Quick links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About Us</a>
+            <a href="customers.html">Customers</a>
+            <a href="index.html#infrastructure">Infrastructure</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Solutions -->
+        <div class="ft-col lg:pl-[1.8vw]">
+          <h3 class="ft-col-title">Our Solutions</h3>
+          <nav class="ft-links" aria-label="Our solutions">
+            <a href="index.html#infrastructure">Sheet Metal Components</a>
+            <a href="tool-room.html">Dies, Tools &amp; Panel Checkers</a>
+            <a href="press-shop.html">Press Shop &amp; Metal Forming</a>
+            <a href="weld-shop.html">Welding &amp; Fabrication</a>
+            <a href="flexible-mfg.html">Flexible Manufacturing</a>
+            <a href="tool-design.html">Tool Design &amp; Tool Room</a>
+          </nav>
+        </div>
+
+        <!-- Contact -->
+        <div class="ft-col lg:pl-[2.2vw]">
+          <h3 class="ft-col-title">Contact Us</h3>
+          <div class="ft-contact">
+            <a href="tel:+911294707000"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><span>+91-129-4707000, +91-9899542120</span></a>
+            <a href="mailto:info@victoraindustries.com"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>info@victoraindustries.com</span></a>
+            <div><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Faridabad, Haryana - 121001</span></div>
+            <a href="https://www.victoraindustries.com" target="_blank" rel="noopener"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></span><span>www.victoraindustries.com</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="ft-divider border-t"></div>
+      <div class="ft-bottom flex flex-col items-center gap-3 py-4 text-center sm:flex-row sm:justify-between sm:text-left lg:py-[clamp(10px,1vw,16px)]">
+        <p>&copy; 2026 Victora Industries Pvt. Ltd. All rights reserved.</p>
+        <nav class="flex items-center gap-3 sm:gap-[clamp(12px,1.1vw,18px)]" aria-label="Legal">
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+(() => {
+  /* Header shadow */
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Mobile menu */
+  const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu'), overlay = document.getElementById('mobileOverlay');
+  const setMenu = (open) => {
+    menuBtn.classList.toggle('is-open', open); menu.classList.toggle('is-open', open); overlay.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open)); document.body.classList.toggle('no-scroll', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  overlay.addEventListener('click', () => setMenu(false));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.querySelectorAll('.m-sub-toggle').forEach((btn) => btn.addEventListener('click', () => {
+    const open = btn.closest('.m-has-sub').classList.toggle('is-open'); btn.setAttribute('aria-expanded', String(open));
+  }));
+
+  /* Count-up numbers */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const countUp = (root) => root.querySelectorAll('[data-count]').forEach((el) => {
+    if (reduce) return;
+    const end = +el.dataset.count, dur = 1500, t0 = performance.now();
+    const step = (t) => { const p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+
+  /* Locations: filter by state */
+  const lcCards = [...document.querySelectorAll('.lc-card')];
+  document.querySelectorAll('.lc-chip').forEach((c) => c.addEventListener('click', () => {
+    document.querySelectorAll('.lc-chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    const f = c.dataset.f;
+    lcCards.forEach((card) => { const show = f === 'All' || card.dataset.state === f; card.hidden = !show; if (show) { card.classList.remove('lc-pop'); void card.offsetWidth; card.classList.add('lc-pop'); } });
+  }));
+  /* Locations: copy address */
+  document.querySelectorAll('.lc-copy').forEach((b) => b.addEventListener('click', () => {
+    const done = () => { b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.addr).then(done, done); else done();
+  }));
+
+  /* Scroll reveal */
+  const rv = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); countUp(e.target); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    rv.forEach((el) => io.observe(el));
+  } else { rv.forEach((el) => el.classList.add('is-visible')); }
+})();
+  </script>
+</body>
+</html>
