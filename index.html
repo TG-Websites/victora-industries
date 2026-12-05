@@ -524,6 +524,15 @@ body.no-scroll { overflow: hidden; }
 .csr-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 640px) { .csr-cards { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .csr-cards { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .csr-cards.is-side { grid-template-columns: repeat(2, 1fr); } }
+/* text column is narrower on wide screens (photos take 60%), so keep the card icons compact */
+@media (min-width: 1280px) { .csr-cards.is-side .csr-icon { width: clamp(48px, 3.9vw, 72px); height: clamp(48px, 3.9vw, 72px); } }
+/* smaller laptops: the 2x2 cards are narrow, so give the text more room */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .csr-cards.is-side .csr-card { gap: 10px; padding: 14px 12px; }
+  .csr-cards.is-side .csr-icon { width: 42px; height: 42px; }
+  .csr-cards.is-side .csr-card-body { padding-left: 10px; }
+}
 .csr-card {
   display: flex; align-items: center; gap: 16px;
   padding: 20px 18px; border-radius: 14px; background: #fff;
@@ -729,6 +738,9 @@ body.no-scroll { overflow: hidden; }
 .grp-card:hover { box-shadow: 0 26px 46px -20px rgba(0, 0, 0, .85), 0 0 0 2px rgba(227, 27, 35, .35), inset 0 1px 0 #fff; }
 .grp-logo { display: flex; align-items: center; justify-content: center; height: 60px; width: 100%; }
 .grp-logo img { max-height: 100%; max-width: 74%; object-fit: contain; }
+/* square badge logo (Victora Lifts): taller logo row, tighter red rule, so the card keeps the same height */
+.grp-card.has-badge .grp-logo { height: 74px; }
+.grp-card.has-badge .grp-rule { margin: 5px auto 3px; }
 .grp-logo .name { font-size: 30px; font-weight: 800; letter-spacing: .005em; color: #13285a; }
 .grp-logo .rad { display: flex; flex-direction: column; align-items: center; }
 .grp-logo .rad img { width: 132px; max-width: 100%; }
@@ -754,6 +766,8 @@ body.no-scroll { overflow: hidden; }
   .grp-logo .rad img { width: 104px; }
   .grp-logo .rad small { font-size: 7px; }
   .grp-rule { width: 24px; margin: 9px auto 8px; }
+  .grp-card.has-badge .grp-logo { height: 48px; }
+  .grp-card.has-badge .grp-rule { margin: 4px auto 3px; }
   .grp-meta { width: 100%; gap: 8px; padding-top: 8px; }
   .grp-meta svg { width: 18px; height: 18px; }
   .grp-meta i { height: 18px; }
@@ -790,6 +804,8 @@ body.no-scroll { overflow: hidden; }
   .grp-logo .rad img { width: 7.4cqw; }
   .grp-logo .rad small { font-size: .5cqw; }
   .grp-rule { width: 2cqw; height: max(3px, .18cqw); margin: .55cqw auto .45cqw; }
+  .grp-card.has-badge .grp-logo { height: 4cqw; }
+  .grp-card.has-badge .grp-rule { margin: .2cqw auto .1cqw; }
   .grp-meta { width: 80%; gap: .8cqw; padding-top: .45cqw; }
   .grp-meta svg { width: 1.45cqw; height: 1.45cqw; }
   .grp-meta i { height: 1.45cqw; }
@@ -942,7 +958,6 @@ body.no-scroll { overflow: hidden; }
               <a href="overview.html" role="menuitem">Overview</a>
               <a href="milestones.html" role="menuitem">Key Milestones</a>
               <a href="manufacturing-plants.html" role="menuitem">Manufacturing Plants</a>
-              <a href="future-plans.html" role="menuitem">Future Plans</a>
             </div>
           </li>
           <li class="has-dd">
@@ -950,21 +965,14 @@ body.no-scroll { overflow: hidden; }
             <div class="dd-panel" role="menu">
               <a href="press-shop.html" role="menuitem">Press Shop</a>
               <a href="weld-shop.html" role="menuitem">Weld Shop</a>
-              <a href="flexible-mfg.html" role="menuitem">Flexible Mfg.</a>
               <a href="tool-design.html" role="menuitem">Tool Design</a>
               <a href="tool-room.html" role="menuitem">Tool Room</a>
-              <a href="elevator-mfg.html" role="menuitem">Elevator Mfg.</a>
             </div>
           </li>
           <li><a href="customers.html" class="nav-link">Customers</a></li>
-          <li><a href="csr.html" class="nav-link">CSR</a></li>
+          <li><a href="https://victoralifefoundation.org/" class="nav-link">CSR</a></li>
           <li><a href="careers.html" class="nav-link">Careers</a></li>
-          <li class="has-dd dd-right">
-            <a href="contact.html" class="nav-link" aria-haspopup="true">Contact Us<svg class="dd-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a>
-            <div class="dd-panel" role="menu">
-              <a href="locations.html" role="menuitem">Locations</a>
-            </div>
-          </li>
+          <li><a href="contact.html" class="nav-link">Contact Us</a></li>
         </ul>
       </nav>
 
@@ -994,7 +1002,6 @@ body.no-scroll { overflow: hidden; }
             <a href="overview.html">Overview</a>
             <a href="milestones.html">Key Milestones</a>
             <a href="manufacturing-plants.html">Manufacturing Plants</a>
-            <a href="future-plans.html">Future Plans</a>
           </div>
         </li>
         <li class="m-has-sub">
@@ -1005,24 +1012,14 @@ body.no-scroll { overflow: hidden; }
           <div class="m-sub">
             <a href="press-shop.html">Press Shop</a>
             <a href="weld-shop.html">Weld Shop</a>
-            <a href="flexible-mfg.html">Flexible Mfg.</a>
             <a href="tool-design.html">Tool Design</a>
             <a href="tool-room.html">Tool Room</a>
-            <a href="elevator-mfg.html">Elevator Mfg.</a>
           </div>
         </li>
         <li><a href="customers.html" class="m-link">Customers</a></li>
-        <li><a href="csr.html" class="m-link">CSR</a></li>
+        <li><a href="https://victoralifefoundation.org/" class="m-link">CSR</a></li>
         <li><a href="careers.html" class="m-link">Careers</a></li>
-        <li class="m-has-sub">
-          <div class="m-row">
-            <a href="contact.html" class="m-link">Contact Us</a>
-            <button type="button" class="m-sub-toggle" aria-label="Show Contact pages" aria-expanded="false"><svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
-          </div>
-          <div class="m-sub">
-            <a href="locations.html">Locations</a>
-          </div>
-        </li>
+        <li><a href="contact.html" class="m-link">Contact Us</a></li>
       </ul>
     </div>
   </aside>
@@ -1157,7 +1154,7 @@ body.no-scroll { overflow: hidden; }
 
           <!-- Experience badge -->
           <div class="exp-badge absolute left-0 top-[16.4%] flex xl:aspect-[1.23/1] w-[17.6%] min-w-[96px] py-3 xl:py-0 flex-col items-center justify-center rounded-[10px] sm:rounded-[12px] bg-brand text-center text-white">
-            <div class="text-[24px] sm:text-[34px] lg:text-[clamp(30px,2.4vw,42px)] font-bold leading-none">42+</div>
+            <div class="text-[24px] sm:text-[34px] lg:text-[clamp(30px,2.4vw,42px)] font-bold leading-none">53+</div>
             <div class="mt-1 sm:mt-2 text-[10px] sm:text-[14px] lg:text-[clamp(13px,1.05vw,18px)] font-medium leading-[1.25]">Years of<br />Experience</div>
           </div>
         </div>
@@ -1170,10 +1167,12 @@ body.no-scroll { overflow: hidden; }
             Manufacturing <span class="text-brand">Solutions</span>
           </h2>
           <p class="ab-para mt-5 max-w-[560px] text-[15px] sm:text-[16px] font-medium leading-[1.45] tracking-[-0.01em] text-heading">
-            We are a leading manufacturer of industrial automation systems and special purpose machinery. With a strong focus on innovation, quality and customer satisfaction, we deliver reliable and efficient solutions for diverse industries.
+            Welcome to Victora Industries, a front-ranking Indian manufacturer of Sheet Metal Components, Dies, Tools, Panel Checkers and their Tooling. Our flexible approach towards responding to and even anticipating our customers’ needs sets us apart from others.
           </p>
-
-          <ul class="ab-list mt-9 space-y-2.5">
+          <p class="ab-para mt-3 max-w-[560px] text-[15px] sm:text-[16px] font-medium leading-[1.45] tracking-[-0.01em] text-heading">
+            Through our innovative solutions, world-class engineering standards and customer-centric processes, we are able to offer a real cost, quality as well as delivery advantage to our customers.
+          </p>
+          <!-- <ul class="ab-list mt-9 space-y-2.5">
             <li class="feature-item flex items-center gap-5 sm:gap-[34px]">
               <span class="feature-icon">
                 <svg class="h-[38px] w-[38px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -1198,7 +1197,7 @@ body.no-scroll { overflow: hidden; }
               </span>
               <span class="ab-feature text-[15px] sm:text-[17px] font-medium text-heading">On-Time Delivery &amp; Support</span>
             </li>
-          </ul>
+          </ul> -->
 
           <a href="overview.html" class="btn-navy ab-btn mt-8 w-full justify-center sm:w-auto">
             Know More About Us
@@ -1262,11 +1261,11 @@ body.no-scroll { overflow: hidden; }
           <span class="tr-redline"></span>
           <div class="tr-grid">
             <div class="tr-card"><img src="images/clients/maruti-suzukilogo.jpg" alt="Maruti Suzuki" loading="lazy" /></div>
-            <div class="tr-card"><img src="images/clients/honda.svg" alt="Honda" loading="lazy" /></div>
-            <div class="tr-card"><img src="images/clients/tata.svg" alt="Tata" loading="lazy" /></div>
-            <div class="tr-card"><img src="images/clients/john-deere.png" alt="John Deere" loading="lazy" /></div>
-            <div class="tr-card"><img src="images/clients/bosch.svg" alt="Bosch" loading="lazy" /></div>
-            <div class="tr-card"><img src="images/clients/indian-oil.svg" alt="Indian Oil" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/customers/07.png" alt="JCB" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/customers/08.png" alt="JBM Group" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/customers/09.png" alt="Hitachi" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/customers/19.png" alt="CLAAS" loading="lazy" /></div>
+            <div class="tr-card"><img src="images/customers/04.png" alt="New Holland Agriculture" loading="lazy" /></div>
           </div>
         </div>
 
@@ -1290,24 +1289,38 @@ body.no-scroll { overflow: hidden; }
   <!-- ================= CSR ================= -->
   <section id="csr" class="csr-section relative overflow-hidden py-11 lg:py-[clamp(32px,3vw,52px)]">
     <div class="relative mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-[clamp(24px,2.6vw,44px)]">
-      <div class="grid items-center gap-10 lg:grid-cols-[46fr_54fr] lg:gap-x-0">
+      <div class="grid items-center gap-10 lg:grid-cols-[46fr_54fr] xl:grid-cols-[40fr_60fr] lg:gap-x-0">
 
         <!-- Text -->
-        <div class="reveal lg:pl-[clamp(0px,1.7vw,30px)]">
+        <div class="reveal lg:pl-[clamp(0px,1.7vw,30px)] lg:pr-[clamp(16px,2.2vw,40px)]">
           <div class="flex items-center gap-[clamp(10px,1vw,16px)]">
             <span class="sec-line"></span>
             <span class="csr-label">Corporate Social Responsibility</span>
           </div>
-          <h2 class="csr-title mt-4 lg:mt-[1.1vw] xl:mt-[min(1.1vw,18px)]">Building a Better Tomorrow,<br /><span class="text-brand">Together</span></h2>
-          <p class="csr-text mt-4 lg:mt-[1.3vw] xl:mt-[min(1.3vw,22px)] max-w-[600px]">Through Victora L.I.F.E Foundation, we are committed to creating meaningful social impact by empowering communities and supporting a sustainable future.</p>
-          <a href="csr.html" class="btn-red csr-btn mt-7 lg:mt-[1.8vw] xl:mt-[min(1.8vw,30px)]">
-            Explore Our Initiatives
-            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M15 6l6 6-6 6"/></svg>
-          </a>
+          <h3 class="csr-focus-title mt-1">Our Commitment to Society</h3>
+          <!-- <p class="csr-focus-text mt-3 lg:mt-[1vw] xl:mt-[min(1vw,16px)] max-w-[600px]">We work towards creating a positive and lasting impact through four key pillars.</p> -->
+          <div class="csr-cards is-side mt-6 lg:mt-[1.5vw] xl:mt-[min(1.5vw,24px)]">
+            <div class="csr-card">
+              <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.6"/><path d="M8 20v-4.5a4 4 0 0 1 8 0V20"/><circle cx="5" cy="9.5" r="2"/><path d="M2 19v-3a3 3 0 0 1 4.2-2.75"/><circle cx="19" cy="9.5" r="2"/><path d="M22 19v-3a3 3 0 0 0-4.2-2.75"/></svg></span>
+              <div class="csr-card-body"><h4>Livelihoods</h4><p>Skill development and employment opportunities.</p></div>
+            </div>
+            <div class="csr-card">
+              <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 9.5v6M9 12.5h6"/></svg></span>
+              <div class="csr-card-body"><h4>Healthcare</h4><p>Accessible healthcare for healthier communities.</p></div>
+            </div>
+            <div class="csr-card">
+              <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><ellipse cx="13" cy="5" rx="7" ry="2.5"/><path d="M6 5v3c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5V5"/><path d="M20 8v3c0 1.38-3.13 2.5-7 2.5"/><path d="M20 11v3c0 1.38-3.13 2.5-7 2.5"/><ellipse cx="9" cy="14" rx="6" ry="2.2"/><path d="M3 14v3.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V14"/></svg></span>
+              <div class="csr-card-body"><h4>Financial<br />Empowerment</h4><p>Financial literacy for economic independence.</p></div>
+            </div>
+            <div class="csr-card">
+              <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+              <div class="csr-card-body"><h4>Environment</h4><p>Greener tomorrow through sustainable practices.</p></div>
+            </div>
+          </div>
         </div>
 
         <!-- Photos -->
-        <div class="reveal lg:-ml-[2%]" style="--d:120ms">
+        <div class="reveal -mx-3 sm:mx-0 lg:-ml-[3%] lg:-mr-[clamp(24px,2.6vw,44px)]" style="--d:120ms">
             <svg class="csr-visual" viewBox="760 10 912 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Victora L.I.F.E Foundation community initiatives">
               <defs>
                 <clipPath id="csrClipMain"><path d="M849.8,68.4 Q855.0,47.0 877.0,45.8 L1354.0,20.2 Q1376.0,19.0 1370.8,40.4 L1281.2,404.6 Q1276.0,426.0 1254.0,424.9 L791.0,402.1 Q769.0,401.0 774.2,379.6 Z"/></clipPath>
@@ -1319,40 +1332,15 @@ body.no-scroll { overflow: hidden; }
                 <path d="M849.8,68.4 Q855.0,47.0 877.0,45.8 L1354.0,20.2 Q1376.0,19.0 1370.8,40.4 L1281.2,404.6 Q1276.0,426.0 1254.0,424.9 L791.0,402.1 Q769.0,401.0 774.2,379.6 Z" fill="#fff"/><path d="M1367.3,95.8 Q1370.0,80.0 1386.0,79.0 L1644.0,62.0 Q1660.0,61.0 1657.4,76.8 L1633.6,220.2 Q1631.0,236.0 1615.0,236.6 L1358.0,245.4 Q1342.0,246.0 1344.7,230.2 Z" fill="#fff"/><path d="M1319.0,275.7 Q1322.0,260.0 1338.0,259.7 L1602.0,254.3 Q1618.0,254.0 1615.6,269.8 L1593.4,413.2 Q1591.0,429.0 1575.0,428.3 L1308.0,416.7 Q1292.0,416.0 1295.0,400.3 Z" fill="#fff"/>
               </g>
               <!-- Replace images/csr/*.jpg with your own photos -->
-              <image class="csr-img" href="images/csr/csr-main.jpg" x="766" y="16" width="614" height="414" preserveAspectRatio="xMidYMid slice" clip-path="url(#csrClipMain)"/>
-              <image class="csr-img" href="images/csr/csr-health.jpg" x="1338" y="58" width="326" height="191" preserveAspectRatio="xMidYMid slice" clip-path="url(#csrClipHealth)"/>
+              <image class="csr-img" href="images/csr/csr1.jpg" x="766" y="16" width="614" height="414" preserveAspectRatio="xMidYMin slice" clip-path="url(#csrClipMain)"/>
+              <image class="csr-img" href="images/csr/csr2-wide.jpg" x="1338" y="58" width="326" height="191" preserveAspectRatio="xMidYMid slice" clip-path="url(#csrClipHealth)"/>
               <image class="csr-img" href="images/csr/csr-environment.jpg" x="1288" y="251" width="334" height="181" preserveAspectRatio="xMidYMid slice" clip-path="url(#csrClipEnv)"/>
               <path d="M849.8,68.4 Q855.0,47.0 877.0,45.8 L1354.0,20.2 Q1376.0,19.0 1370.8,40.4 L1281.2,404.6 Q1276.0,426.0 1254.0,424.9 L791.0,402.1 Q769.0,401.0 774.2,379.6 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M1367.3,95.8 Q1370.0,80.0 1386.0,79.0 L1644.0,62.0 Q1660.0,61.0 1657.4,76.8 L1633.6,220.2 Q1631.0,236.0 1615.0,236.6 L1358.0,245.4 Q1342.0,246.0 1344.7,230.2 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M1319.0,275.7 Q1322.0,260.0 1338.0,259.7 L1602.0,254.3 Q1618.0,254.0 1615.6,269.8 L1593.4,413.2 Q1591.0,429.0 1575.0,428.3 L1308.0,416.7 Q1292.0,416.0 1295.0,400.3 Z" fill="none" stroke="#fff" stroke-width="3"/>
-              <line x1="862" y1="84" x2="808" y2="272" stroke="#e31b23" stroke-width="6" stroke-linecap="round"/>
+              <line x1="832" y1="84" x2="786" y2="272" stroke="#e31b23" stroke-width="6" stroke-linecap="round"/>
             </svg>
         </div>
       </div>
 
-      <!-- Focus areas -->
-      <div class="reveal mt-10 lg:mt-[1.6vw] xl:mt-[min(1.6vw,26px)] text-center">
-        <span class="csr-focus-label">Our Focus Areas</span>
-        <h3 class="csr-focus-title mt-1">Our Commitment to Society</h3>
-        <p class="csr-focus-text mt-1.5">We work towards creating a positive and lasting impact through four key pillars.</p>
-      </div>
-
-      <div class="csr-cards reveal mt-7 lg:mt-[1.8vw] xl:mt-[min(1.8vw,28px)]" style="--d:150ms">
-        <div class="csr-card">
-          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="7" r="2.6"/><path d="M8 20v-4.5a4 4 0 0 1 8 0V20"/><circle cx="5" cy="9.5" r="2"/><path d="M2 19v-3a3 3 0 0 1 4.2-2.75"/><circle cx="19" cy="9.5" r="2"/><path d="M22 19v-3a3 3 0 0 0-4.2-2.75"/></svg></span>
-          <div class="csr-card-body"><h4>Livelihoods</h4><p>Skill development and employment opportunities.</p></div>
-        </div>
-        <div class="csr-card">
-          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 9.5v6M9 12.5h6"/></svg></span>
-          <div class="csr-card-body"><h4>Healthcare</h4><p>Accessible healthcare for healthier communities.</p></div>
-        </div>
-        <div class="csr-card">
-          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><ellipse cx="13" cy="5" rx="7" ry="2.5"/><path d="M6 5v3c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5V5"/><path d="M20 8v3c0 1.38-3.13 2.5-7 2.5"/><path d="M20 11v3c0 1.38-3.13 2.5-7 2.5"/><ellipse cx="9" cy="14" rx="6" ry="2.2"/><path d="M3 14v3.5c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V14"/></svg></span>
-          <div class="csr-card-body"><h4>Financial<br />Empowerment</h4><p>Financial literacy for economic independence.</p></div>
-        </div>
-        <div class="csr-card">
-          <span class="csr-icon"><svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-          <div class="csr-card-body"><h4>Environment</h4><p>Greener tomorrow through sustainable practices.</p></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1387,30 +1375,30 @@ body.no-scroll { overflow: hidden; }
         <div class="grp-core">
           <div class="grp-disc">
             <img src="images/group/victora-v-silver.png" alt="Victora Industries logo" />
-            <span>Victora<br />Industries<br />Group</span>
+            <span>Victora<br />Group</span>
           </div>
         </div>
 
-        <a class="grp-card lt" href="https://www.junamahal.co.in/" target="_blank" rel="noopener" aria-label="Visit Juna Mahal website (opens in a new tab)">
-          <div class="grp-logo"><img src="images/group/jmimg.png" alt="Juna Mahal – Jungle Resort, Ranthambore" loading="lazy" /></div>
-          <span class="grp-rule"></span>
-          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg><i></i><span>Hospitality</span></div>
-        </a>
-        <a class="grp-card lb" href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-noida" target="_blank" rel="noopener" aria-label="Visit Radisson Blu Noida website (opens in a new tab)">
+        <a class="grp-card lt" href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-greater-noida" target="_blank" rel="noopener" aria-label="Visit Radisson Blu Greater Noida website (opens in a new tab)">
           <div class="grp-logo"><div class="rad"><img src="images/group/radisson.svg" alt="Radisson" loading="lazy" /><small>Hotels &amp; Resorts</small></div></div>
           <span class="grp-rule"></span>
           <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg><i></i><span>Hospitality</span></div>
         </a>
-        <article class="grp-card rt">
-          <div class="grp-logo"><span class="name">AUTOSIS</span></div>
+        <a class="grp-card lb" href="https://www.junamahal.co.in/" target="_blank" rel="noopener" aria-label="Visit Juna Mahal website (opens in a new tab)">
+          <div class="grp-logo"><img src="images/group/jmimg.png" alt="Juna Mahal – Jungle Resort, Ranthambore" loading="lazy" /></div>
           <span class="grp-rule"></span>
-          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><i></i><span>Automation &amp;<br />Engineering</span></div>
-        </article>
-        <article class="grp-card rb">
-          <div class="grp-logo"><span class="name">BCCM</span></div>
+          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg><i></i><span>Hospitality</span></div>
+        </a>
+        <a class="grp-card rt" href="overview.html" aria-label="Victora Industries Pvt. Ltd. – company overview">
+          <div class="grp-logo"><img src="images/group/victora-industries.png" alt="Victora Industries Pvt. Ltd." loading="lazy" /></div>
           <span class="grp-rule"></span>
           <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><i></i><span>Components &amp;<br />Manufacturing</span></div>
-        </article>
+        </a>
+        <a class="grp-card rb has-badge" href="overview.html#victora-lift" aria-label="Victora Lifts – lifts and escalators">
+          <div class="grp-logo"><img src="images/group/victoralifts.webp" alt="Victora Lifts" loading="lazy" /></div>
+          <span class="grp-rule"></span>
+          <div class="grp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 2v20"/><path d="m7 9 1.5-2L10 9"/><path d="m14 15 1.5 2 1.5-2"/></svg><i></i><span>Lifts &amp;<br />Escalators</span></div>
+        </a>
       </div>
     </div>
   </section>
@@ -1508,7 +1496,6 @@ body.no-scroll { overflow: hidden; }
             <a href="tool-room.html">Dies, Tools &amp; Panel Checkers</a>
             <a href="press-shop.html">Press Shop &amp; Metal Forming</a>
             <a href="weld-shop.html">Welding &amp; Fabrication</a>
-            <a href="flexible-mfg.html">Flexible Manufacturing</a>
             <a href="tool-design.html">Tool Design &amp; Tool Room</a>
           </nav>
         </div>
